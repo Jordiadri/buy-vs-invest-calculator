@@ -110,11 +110,11 @@
         .text-purple-700, .text-purple-800 { color: #d8b4fe !important; }
 
         /* Readable tinted card/badge backgrounds on dark theme */
-        .bg-indigo-50, .bg-indigo-50\/40, .bg-indigo-50\/70 { background-color: #132b22 !important; }
-        .bg-blue-50, .bg-blue-50\/40, .bg-blue-50\/50 { background-color: #142230 !important; }
-        .bg-amber-50, .bg-amber-50\/40, .bg-amber-50\/50 { background-color: #2a2212 !important; }
-        .bg-emerald-50, .bg-emerald-50\/40, .bg-emerald-50\/50 { background-color: #112a21 !important; }
-        .bg-purple-50 { background-color: #23192e !important; }
+        .bg-indigo-50, .bg-indigo-50\/40, .bg-indigo-50\/70, .bg-indigo-100 { background-color: #132b22 !important; }
+        .bg-blue-50, .bg-blue-50\/40, .bg-blue-50\/50, .bg-blue-100 { background-color: #142230 !important; }
+        .bg-amber-50, .bg-amber-50\/40, .bg-amber-50\/50, .bg-amber-100 { background-color: #2a2212 !important; }
+        .bg-emerald-50, .bg-emerald-50\/40, .bg-emerald-50\/50, .bg-emerald-100 { background-color: #112a21 !important; }
+        .bg-purple-50, .bg-purple-100 { background-color: #23192e !important; }
 
         .border-indigo-100, .border-indigo-200 { border-color: #285947 !important; }
         .border-blue-100, .border-blue-200 { border-color: #284461 !important; }
@@ -122,9 +122,10 @@
         .border-emerald-100, .border-emerald-200 { border-color: #1f5c45 !important; }
         .border-purple-200 { border-color: #4f336e !important; }
 
-        /* Clean Range Sliders */
-        input[type="range"] {
-            accent-color: #34d399;
+        /* Crisp contrast for Best Option badges in Page 3 verdict table */
+        #verdict-summary-tbody span.rounded-full {
+            border: 1px solid #263a31 !important;
+            font-weight: 700 !important;
         }
         .tabular-nums {
             font-variant-numeric: tabular-nums;
@@ -231,13 +232,13 @@
                 </p>
             </div>
             <div class="no-print flex flex-wrap items-center gap-2 self-start md:self-auto">
-                <!-- Persistent Top-Right Report Button -->
-                <button type="button" onclick="downloadPdfReport()"
+                <!-- Persistent Top-Right Copy Text Summary Button -->
+                <button type="button" onclick="copyExecutiveSummary()"
                     class="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 rounded-xl transition-colors shadow-sm">
                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
                     </svg>
-                    PDF Report
+                    Copy Text Summary
                 </button>
                 <button type="button" onclick="resetAllDefaults()"
                     class="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-slate-700 bg-white border border-slate-300 rounded-xl hover:bg-slate-50 transition-colors shadow-sm">
@@ -986,28 +987,14 @@
                     class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 text-sm font-semibold transition-colors">
                     ← Back to Investment Comparison
                 </button>
-                <!-- Step 3 Export & Report Actions -->
+                <!-- Step 3 Text Summary Action -->
                 <div class="w-full sm:w-auto flex flex-wrap items-center justify-end gap-2.5">
                     <button type="button" onclick="copyExecutiveSummary()"
-                        class="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-4 py-3 rounded-xl bg-white border border-slate-300 hover:bg-slate-50 text-slate-800 text-xs sm:text-sm font-bold shadow-sm transition-colors">
-                        <svg class="w-4 h-4 text-slate-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shadow-md transition-colors">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
                         </svg>
-                        Copy Summary
-                    </button>
-                    <button type="button" onclick="exportCsvReport()"
-                        class="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-4 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow-sm transition-colors">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
-                        </svg>
-                        Export CSV
-                    </button>
-                    <button type="button" onclick="downloadPdfReport()"
-                        class="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-5 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold shadow-md transition-colors">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/>
-                        </svg>
-                        Download PDF / Print Report
+                        Copy Text Summary
                     </button>
                 </div>
             </div>
@@ -1020,25 +1007,22 @@
     </div>
 
     <script>
-        // Match Chart.js text & gridlines to the dark sapphire theme
+        // Match Chart.js text & gridlines to the dark emerald theme
         if (typeof Chart !== 'undefined') {
             Chart.defaults.color = '#cbd5e1';
             Chart.defaults.borderColor = 'rgba(148, 163, 184, 0.16)';
         }
+
         // =========================================================================
         // 1. STATE & CONSTANTS
         // =========================================================================
-        const FX_RATE_USD_IDR = 16000;
-
         let state = {
-            activeStep: 1,
-            currency: 'IDR', // 'IDR' | 'USD'
-            // Page 1
-            price: 1000000000, // stored in IDR
-            dpMode: 'secondary',
+            currentStep: 1,
+            price: 1000000000,
+            dpMode: 'secondary', // 'secondary' | 'developer' | 'promo' | 'custom'
             dpPct: 20,
-            taxPct: 7.0,
-            adminPct: 3.0,
+            taxPct: 7,
+            adminPct: 3,
             tenure: 15,
             rateMode: 'single', // 'single' | 'floating' | 'stepup'
             singleRate: 6.5,
@@ -1046,7 +1030,6 @@
             ffFixedYears: 3,
             ffFloatingRate: 10.5,
             stepUpRates: [5.5, 7.5, 9.5, 10.5, 11.0, 11.5],
-            // Page 2 (carried over from Page 1, can be overridden)
             invLumpSumOverride: null,
             invMonthlyOverride: null,
             returns: {
@@ -1059,112 +1042,86 @@
                 gold: 30,
                 stocks: 30
             },
-            // Page 3
             verdictHorizon: 15,
             propertyInflation: 4.0,
-            annualRentSteps: [0, 0, 0, 0] // Yr 1-5, 6-10, 11-15, 16-20 (annual IDR)
+            rentSteps: [0, 0, 0, 0] // Annual rent for Yr 1-5, 6-10, 11-15, 16-20
         };
 
-        let upfrontChart = null;
-        let annualAmortChart = null;
-        let invLineChart = null;
-        let verdictBarChart = null;
+        let charts = {
+            upfront: null,
+            amort: null,
+            invLine: null,
+            verdictBar: null
+        };
 
         // =========================================================================
-        // 2. NUMBER FORMATTING & LIVE THOUSAND-SEPARATOR HELPERS
+        // 2. FORMATTING & UTILITY HELPERS
         // =========================================================================
         function clampNum(val, min, max) {
             const n = parseFloat(val);
             if (!Number.isFinite(n)) return min;
-            return Math.max(min, Math.min(max, n));
+            return Math.min(max, Math.max(min, n));
         }
 
-        function getSep() {
-            return state.currency === 'IDR' ? '.' : ',';
+        function formatThousands(val) {
+            const rounded = Math.round(Number(val) || 0);
+            return rounded.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
         }
 
-        function toDisplayNum(idrAmount) {
-            return state.currency === 'IDR' ? Math.round(idrAmount) : Math.round(idrAmount / FX_RATE_USD_IDR);
+        function formatMoney(val) {
+            return `Rp ${formatThousands(val)}`;
         }
 
-        function formatRawWithSep(num) {
-            const sep = getSep();
-            return Math.round(Math.max(0, num)).toString().replace(/\B(?=(\d{3})+(?!\d))/g, sep);
+        function formatCompactIdr(val) {
+            const abs = Math.abs(val);
+            const sign = val < 0 ? '-' : '';
+            if (abs >= 1e12) return `${sign}Rp ${(abs / 1e12).toFixed(2).replace('.', ',')} Triliun`;
+            if (abs >= 1e9) return `${sign}Rp ${(abs / 1e9).toFixed(2).replace('.', ',')} Miliar`;
+            if (abs >= 1e6) return `${sign}Rp ${(abs / 1e6).toFixed(2).replace('.', ',')} Juta`;
+            if (abs >= 1e3) return `${sign}Rp ${(abs / 1e3).toFixed(0)} Ribu`;
+            return `${sign}Rp ${Math.round(abs)}`;
         }
 
-        function formatMoney(idrAmount) {
-            const val = toDisplayNum(idrAmount);
-            const prefix = state.currency === 'IDR' ? 'Rp ' : '$';
-            return `${prefix}${formatRawWithSep(val)}`;
+        function formatAxisTick(val) {
+            const abs = Math.abs(val);
+            if (abs >= 1e9) return `${(val / 1e9).toFixed(1)}M`;
+            if (abs >= 1e6) return `${(val / 1e6).toFixed(0)}Jt`;
+            return `${Math.round(val)}`;
         }
 
-        function formatHelperBadge(idrAmount) {
-            const val = Math.max(0, state.currency === 'IDR' ? idrAmount : idrAmount / FX_RATE_USD_IDR);
-            if (state.currency === 'IDR') {
-                if (val >= 1e12) return `Rp ${(val / 1e12).toFixed(2).replace('.', ',')} Triliun`;
-                if (val >= 1e9) return `Rp ${(val / 1e9).toFixed(2).replace('.', ',')} Miliar`;
-                if (val >= 1e6) return `Rp ${(val / 1e6).toFixed(2).replace('.', ',')} Juta`;
-                if (val >= 1e3) return `Rp ${(val / 1e3).toFixed(0)} Ribu`;
-                return `Rp ${Math.round(val)}`;
-            } else {
-                if (val >= 1e6) return `$${(val / 1e6).toFixed(2)}M`;
-                if (val >= 1e3) return `$${(val / 1e3).toFixed(1)}K`;
-                return `$${Math.round(val)}`;
+        function handleMoneyInput(el, field) {
+            const digits = el.value.replace(/[^\d]/g, '');
+            const num = parseInt(digits || '0', 10);
+            el.value = num > 0 ? formatThousands(num) : '0';
+            if (field === 'price') {
+                state.price = num;
+            } else if (field === 'invLumpSum') {
+                state.invLumpSumOverride = num;
+            } else if (field === 'invMonthly') {
+                state.invMonthlyOverride = num;
             }
-        }
-
-        function formatAxisTick(displayVal) {
-            const abs = Math.abs(displayVal);
-            if (state.currency === 'IDR') {
-                if (abs >= 1e9) return `${(displayVal / 1e9).toFixed(1)}B`;
-                if (abs >= 1e6) return `${(displayVal / 1e6).toFixed(0)}M`;
-                return `${Math.round(displayVal)}`;
-            }
-            if (abs >= 1e6) return `$${(displayVal / 1e6).toFixed(1)}M`;
-            if (abs >= 1e3) return `$${(displayVal / 1e3).toFixed(0)}K`;
-            return `$${Math.round(displayVal)}`;
-        }
-
-        // Live thousand-separator input handler
-        function handleMoneyInput(el, fieldKey) {
-            const digitsOnly = el.value.replace(/\D/g, '');
-            const displayVal = digitsOnly ? parseInt(digitsOnly, 10) : 0;
-
-            el.value = displayVal > 0 ? formatRawWithSep(displayVal) : '0';
-
-            if (fieldKey === 'price') state.price = displayVal;
-            else if (fieldKey === 'invLumpSum') state.invLumpSumOverride = displayVal;
-            else if (fieldKey === 'invMonthly') state.invMonthlyOverride = displayVal;
-
             updateAll();
         }
 
         function handleRentStepInput(el, idx) {
-            const digitsOnly = el.value.replace(/\D/g, '');
-            const val = digitsOnly ? parseInt(digitsOnly, 10) : 0;
-            el.value = val > 0 ? formatRawWithSep(val) : '0';
-            state.annualRentSteps[idx] = val;
+            const digits = el.value.replace(/[^\d]/g, '');
+            const num = parseInt(digits || '0', 10);
+            el.value = num > 0 ? formatThousands(num) : '0';
+            state.rentSteps[idx] = num;
+            const helper = document.getElementById(`rent-helper-${idx}`);
+            if (helper) helper.textContent = `${formatCompactIdr(num)} / yr`;
             updateAll();
         }
 
-        function getCumulativeRentAtYear(yr) {
-            let total = 0;
-            for (let y = 1; y <= yr; y++) {
-                const blockIdx = Math.min(3, Math.floor((y - 1) / 5));
-                total += state.annualRentSteps[blockIdx] || 0;
-            }
-            return total;
-        }
-
         // =========================================================================
-        // 3. MORTGAGE ENGINE (SINGLE / FLOATING / 5-YEAR STEP-UP)
+        // 3. MORTGAGE (KPR) ENGINE
         // =========================================================================
-        function calcPMT(principal, annualRatePct, remainingMonths) {
-            if (principal <= 0 || remainingMonths <= 0) return 0;
+        function calcPMT(principal, annualRatePct, months) {
+            if (principal <= 0 || months <= 0) return 0;
             const r = (annualRatePct / 100) / 12;
-            if (r === 0) return principal / remainingMonths;
-            const f = Math.pow(1 + r, remainingMonths);
-            return principal * (r * f) / (f - 1);
+            if (r === 0) return principal / months;
+            const factor = Math.pow(1 + r, months);
+            return principal * (r * factor) / (factor - 1);
         }
 
         function computeMortgage() {
@@ -1174,158 +1131,149 @@
             const taxAmount = price * (state.taxPct / 100);
             const adminAmount = price * (state.adminPct / 100);
             const upfrontCash = dpAmount + taxAmount + adminAmount;
-
-            const tenureYears = Math.max(5, Math.min(30, parseInt(state.tenure, 10) || 15));
+            const tenureYears = Math.max(1, Math.min(30, parseInt(state.tenure, 10) || 15));
             const totalMonths = tenureYears * 12;
 
             let balance = loanPrincipal;
             let totalInterest = 0;
             let totalPaidToBank = 0;
-            let currentMonthly = 0;
-            let activeRate = state.singleRate;
-
+            let currentMonthly = calcPMT(loanPrincipal, state.rateMode === 'single' ? state.singleRate : (state.rateMode === 'floating' ? state.ffFixedRate : state.stepUpRates[0]), totalMonths);
+            const firstYearMonthly = currentMonthly;
             const yearlySchedule = [];
             const stepUpSummary = [];
 
             for (let y = 1; y <= tenureYears; y++) {
-                let yearPrincipal = 0;
-                let yearInterest = 0;
+                let activeRate = state.singleRate;
+                if (state.rateMode === 'floating') {
+                    activeRate = y <= state.ffFixedYears ? state.ffFixedRate : state.ffFloatingRate;
+                } else if (state.rateMode === 'stepup') {
+                    const blockIdx = Math.min(state.stepUpRates.length - 1, Math.floor((y - 1) / 5));
+                    activeRate = state.stepUpRates[blockIdx];
+                }
+
+                // Re-amortize at rate transitions
+                const monthStart = (y - 1) * 12 + 1;
+                const remainingMonths = totalMonths - monthStart + 1;
+                if (
+                    (state.rateMode === 'floating' && y === state.ffFixedYears + 1) ||
+                    (state.rateMode === 'stepup' && y > 1 && (y - 1) % 5 === 0)
+                ) {
+                    currentMonthly = calcPMT(balance, activeRate, remainingMonths);
+                }
+
+                if (state.rateMode === 'stepup' && (y - 1) % 5 === 0) {
+                    const endYr = Math.min(tenureYears, y + 4);
+                    stepUpSummary.push({ label: `Yrs ${y}–${endYr}`, rate: activeRate, monthly: currentMonthly });
+                }
+
+                let yrPrincipal = 0;
+                let yrInterest = 0;
+                const mRate = (activeRate / 100) / 12;
 
                 for (let m = 1; m <= 12; m++) {
-                    const globalMonth = (y - 1) * 12 + m;
-                    const remainingMonths = totalMonths - globalMonth + 1;
-
-                    // Determine whether to recalculate PMT
-                    if (globalMonth === 1) {
-                        if (state.rateMode === 'single') activeRate = state.singleRate;
-                        else if (state.rateMode === 'floating') activeRate = state.ffFixedRate;
-                        else activeRate = state.stepUpRates[0] ?? 5.5;
-                        currentMonthly = calcPMT(balance, activeRate, remainingMonths);
-                        if (state.rateMode === 'stepup') {
-                            stepUpSummary.push({ label: `Yr 1–${Math.min(5, tenureYears)}`, rate: activeRate, monthly: currentMonthly });
-                        }
-                    } else if (state.rateMode === 'floating' && globalMonth === state.ffFixedYears * 12 + 1) {
-                        activeRate = state.ffFloatingRate;
-                        currentMonthly = calcPMT(balance, activeRate, remainingMonths);
-                    } else if (state.rateMode === 'stepup' && (globalMonth - 1) % 60 === 0) {
-                        const blockIdx = Math.floor((globalMonth - 1) / 60);
-                        activeRate = state.stepUpRates[blockIdx] ?? state.stepUpRates[state.stepUpRates.length - 1];
-                        currentMonthly = calcPMT(balance, activeRate, remainingMonths);
-                        const startYr = blockIdx * 5 + 1;
-                        const endYr = Math.min((blockIdx + 1) * 5, tenureYears);
-                        stepUpSummary.push({ label: `Yr ${startYr}–${endYr}`, rate: activeRate, monthly: currentMonthly });
-                    }
-
-                    const mr = (activeRate / 100) / 12;
-                    const interestM = balance * mr;
+                    const globalM = (y - 1) * 12 + m;
+                    const interestM = balance * mRate;
                     let principalM = currentMonthly - interestM;
-                    if (globalMonth === totalMonths || principalM > balance) principalM = balance;
-
+                    if (globalM === totalMonths || principalM > balance) principalM = balance;
                     balance = Math.max(0, balance - principalM);
-                    yearPrincipal += principalM;
-                    yearInterest += interestM;
+                    yrPrincipal += principalM;
+                    yrInterest += interestM;
                     totalInterest += interestM;
-                    totalPaidToBank += principalM + interestM;
+                    totalPaidToBank += (principalM + interestM);
                 }
 
                 yearlySchedule.push({
                     year: y,
-                    principalPaid: yearPrincipal,
-                    interestPaid: yearInterest,
+                    principalPaid: yrPrincipal,
+                    interestPaid: yrInterest,
                     endingBalance: balance
                 });
             }
 
-            const firstYearMonthly = yearlySchedule.length > 0
-                ? (yearlySchedule[0].principalPaid + yearlySchedule[0].interestPaid) / 12
-                : 0;
-
             return {
-                price,
-                dpAmount,
-                loanPrincipal,
-                taxAmount,
-                adminAmount,
-                upfrontCash,
-                tenureYears,
-                firstYearMonthly,
-                totalInterest,
-                totalPaidToBank,
-                yearlySchedule,
-                stepUpSummary
+                price, dpAmount, loanPrincipal, taxAmount, adminAmount, upfrontCash,
+                tenureYears, totalMonths, firstYearMonthly, totalInterest, totalPaidToBank,
+                yearlySchedule, stepUpSummary
             };
         }
 
-        function getRemainingLoanAtYear(mortgage, year) {
-            if (year >= mortgage.tenureYears) return 0;
-            const row = mortgage.yearlySchedule[year - 1];
+        function getRemainingLoanAtYear(mort, yr) {
+            if (yr >= mort.tenureYears) return 0;
+            const row = mort.yearlySchedule[yr - 1];
             return row ? row.endingBalance : 0;
         }
 
         // =========================================================================
-        // 4. INVESTMENT SIMULATION ENGINE (20 YEARS, MONTHLY COMPOUNDING)
+        // 4. INVESTMENT & RENT ENGINE
         // =========================================================================
-        function simulateInvestment(initial, monthly, annualRatePct, years = 20) {
-            const mr = (annualRatePct / 100) / 12;
-            let bal = initial;
-            let contrib = initial;
-            const balances = [initial];
-            const contribs = [initial];
+        function simulateInvestment(lumpSum, monthlyContrib, annualRatePct, maxYears = 20) {
+            const mRate = (annualRatePct / 100) / 12;
+            let balance = lumpSum;
+            let contributed = lumpSum;
+            const balances = [lumpSum];
+            const contributions = [lumpSum];
 
-            for (let y = 1; y <= years; y++) {
+            for (let y = 1; y <= maxYears; y++) {
                 for (let m = 1; m <= 12; m++) {
-                    bal = bal * (1 + mr) + monthly;
-                    contrib += monthly;
+                    balance = balance * (1 + mRate) + monthlyContrib;
+                    contributed += monthlyContrib;
                 }
-                balances.push(bal);
-                contribs.push(contrib);
+                balances.push(balance);
+                contributions.push(contributed);
             }
-            return { balances, contribs };
+            return { balances, contributions };
+        }
+
+        function getMixedReturnRate() {
+            const totalW = state.mixWeights.bonds + state.mixWeights.gold + state.mixWeights.stocks;
+            if (totalW <= 0) return 0;
+            return (
+                (state.mixWeights.bonds * state.returns.bonds) +
+                (state.mixWeights.gold * state.returns.gold) +
+                (state.mixWeights.stocks * state.returns.stocks)
+            ) / totalW;
+        }
+
+        function getCumulativeRentAtYear(yr) {
+            let total = 0;
+            for (let y = 1; y <= yr; y++) {
+                const idx = Math.min(3, Math.floor((y - 1) / 5));
+                total += state.rentSteps[idx] || 0;
+            }
+            return total;
         }
 
         // =========================================================================
-        // 5. NAVIGATION & UI CONTROLS
+        // 5. NAVIGATION & INTERACTION CONTROLS
         // =========================================================================
         function goToStep(step) {
-            state.activeStep = step;
-            [1, 2, 3].forEach(n => {
-                const page = document.getElementById(`page-${n}`);
-                if (page) page.classList.toggle('hidden', n !== step);
-                const tab = document.getElementById(`step-tab-${n}`);
-                const badge = document.getElementById(`step-badge-${n}`);
-                if (tab && badge) {
-                    if (n === step) {
-                        tab.className = 'flex items-center gap-3 px-4 py-3 rounded-xl text-left active-step-tab transition-all';
-                        badge.className = 'w-7 h-7 rounded-lg flex items-center justify-center text-xs font-extrabold shrink-0 bg-emerald-300 text-emerald-950 shadow-sm';
-                    } else {
-                        tab.className = 'flex items-center gap-3 px-4 py-3 rounded-xl text-left inactive-step-tab transition-all';
-                        badge.className = 'w-7 h-7 rounded-lg flex items-center justify-center text-xs font-extrabold shrink-0 bg-emerald-950 text-emerald-200 border border-emerald-700/60';
-                    }
+            state.currentStep = step;
+            for (let i = 1; i <= 3; i++) {
+                const page = document.getElementById(`page-${i}`);
+                const tab = document.getElementById(`step-tab-${i}`);
+                const badge = document.getElementById(`step-badge-${i}`);
+                if (page) page.classList.toggle('hidden', i !== step);
+                if (tab) {
+                    tab.className = i === step
+                        ? 'active-step-tab flex items-center gap-3 px-4 py-3 rounded-xl text-left transition-all'
+                        : 'inactive-step-tab flex items-center gap-3 px-4 py-3 rounded-xl text-left transition-all';
                 }
-            });
+                if (badge) {
+                    badge.className = i === step
+                        ? 'w-7 h-7 rounded-lg flex items-center justify-center text-xs font-extrabold shrink-0 bg-emerald-400 text-slate-950'
+                        : 'w-7 h-7 rounded-lg flex items-center justify-center text-xs font-extrabold shrink-0 bg-slate-800 text-slate-300';
+                }
+            }
             updateAll();
             window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-
-        function setCurrency(curr) {
-            if (state.currency === curr) return;
-            state.currency = curr;
-            const prefix = curr === 'IDR' ? 'Rp' : '$';
-            document.getElementById('price-prefix').textContent = prefix;
-            document.getElementById('inv-lump-prefix').textContent = prefix;
-            document.getElementById('inv-monthly-prefix').textContent = prefix;
-            document.getElementById('rent-prefix').textContent = prefix;
-
-            document.getElementById('price-text-input').value = formatRawWithSep(toDisplayNum(state.price));
-            document.getElementById('rent-text-input').value = formatRawWithSep(toDisplayNum(state.monthlyRent));
-            updateAll();
         }
 
         function selectDpPreset(pct, mode) {
             state.dpMode = mode;
             if (pct !== null) {
                 state.dpPct = pct;
-                document.getElementById('dp-custom-input').value = pct;
+                const customInput = document.getElementById('dp-custom-input');
+                if (customInput) customInput.value = pct;
             }
             updateAll();
         }
@@ -1333,44 +1281,57 @@
         function onTenureChange(val) {
             const t = clampNum(val, 5, 30);
             state.tenure = t;
-            document.getElementById('tenure-input').value = t;
-            document.getElementById('tenure-slider').value = t;
+            const ti = document.getElementById('tenure-input');
+            const ts = document.getElementById('tenure-slider');
+            if (ti) ti.value = t;
+            if (ts) ts.value = t;
             renderStepUpInputs();
             updateAll();
         }
 
         function setRateMode(mode) {
             state.rateMode = mode;
-            if (mode === 'stepup') renderStepUpInputs();
+            renderStepUpInputs();
             updateAll();
         }
 
         function renderStepUpInputs() {
             const container = document.getElementById('stepup-inputs-container');
-            const numBlocks = Math.ceil(state.tenure / 5);
-            let html = '';
-            for (let i = 0; i < numBlocks; i++) {
-                const startYr = i * 5 + 1;
-                const endYr = Math.min((i + 1) * 5, state.tenure);
-                const val = state.stepUpRates[i] ?? 10.0;
-                html += `
+            if (!container) return;
+            const blocks = Math.ceil(state.tenure / 5);
+            container.innerHTML = Array.from({ length: blocks }, (_, idx) => {
+                const startYr = idx * 5 + 1;
+                const endYr = Math.min(state.tenure, (idx + 1) * 5);
+                const val = state.stepUpRates[idx] ?? state.stepUpRates[state.stepUpRates.length - 1];
+                return `
                     <div class="bg-slate-50 border border-slate-200 rounded-xl p-2">
-                        <label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Yr ${startYr}–${endYr}</label>
+                        <label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Yrs ${startYr}–${endYr}</label>
                         <div class="relative">
                             <input type="number" min="0" max="25" step="0.1" value="${val}"
-                                oninput="state.stepUpRates[${i}] = clampNum(this.value, 0, 25); updateAll();"
+                                oninput="state.stepUpRates[${idx}] = clampNum(this.value, 0, 25); updateAll();"
                                 class="w-full text-xs font-bold text-slate-900 bg-white border border-slate-200 rounded-lg px-2 py-1 pr-5 tabular-nums">
                             <span class="absolute right-2 top-1/2 -translate-y-1/2 text-[10px] text-slate-400">%</span>
                         </div>
                     </div>
                 `;
-            }
-            container.innerHTML = html;
+            }).join('');
         }
 
         function syncCapitalFromPage1() {
             state.invLumpSumOverride = null;
             state.invMonthlyOverride = null;
+            updateAll();
+            showToast('Capital re-synced from Page 1!');
+        }
+
+        function applyMixPreset(b, g, s) {
+            state.mixWeights = { bonds: b, gold: g, stocks: s };
+            ['bonds', 'gold', 'stocks'].forEach(k => {
+                const inp = document.getElementById(`mix-${k}-input`);
+                const sld = document.getElementById(`mix-${k}-slider`);
+                if (inp) inp.value = state.mixWeights[k];
+                if (sld) sld.value = state.mixWeights[k];
+            });
             updateAll();
         }
 
@@ -1379,28 +1340,14 @@
             updateAll();
         }
 
-        function applyMixPreset(bonds, gold, stocks) {
-            state.mixWeights = { bonds, gold, stocks };
-            updateAll();
-        }
-
-        function getMixedReturnRate() {
-            const wB = state.mixWeights.bonds || 0;
-            const wG = state.mixWeights.gold || 0;
-            const wS = state.mixWeights.stocks || 0;
-            const totalW = wB + wG + wS;
-            if (totalW <= 0) return 0;
-            return (wB * state.returns.bonds + wG * state.returns.gold + wS * state.returns.stocks) / totalW;
-        }
-
         function resetAllDefaults() {
             state = {
-                ...state,
+                currentStep: state.currentStep,
                 price: 1000000000,
                 dpMode: 'secondary',
                 dpPct: 20,
-                taxPct: 7.0,
-                adminPct: 3.0,
+                taxPct: 7,
+                adminPct: 3,
                 tenure: 15,
                 rateMode: 'single',
                 singleRate: 6.5,
@@ -1414,329 +1361,375 @@
                 mixWeights: { bonds: 40, gold: 30, stocks: 30 },
                 verdictHorizon: 15,
                 propertyInflation: 4.0,
-                annualRentSteps: [0, 0, 0, 0]
+                rentSteps: [0, 0, 0, 0]
             };
-            document.getElementById('price-text-input').value = formatRawWithSep(toDisplayNum(state.price));
-            document.getElementById('dp-custom-input').value = 20;
-            document.getElementById('tax-input').value = 7;
-            document.getElementById('admin-input').value = 3;
-            document.getElementById('tenure-input').value = 15;
-            document.getElementById('tenure-slider').value = 15;
-            document.getElementById('single-rate-input').value = 6.5;
-            document.getElementById('ff-fixed-rate').value = 5.5;
-            document.getElementById('ff-fixed-years').value = 3;
-            document.getElementById('ff-floating-rate').value = 10.5;
-            document.getElementById('ret-bonds-input').value = 6.5;
-            document.getElementById('ret-gold-input').value = 10.0;
-            document.getElementById('ret-stocks-input').value = 8.0;
-            document.getElementById('prop-inf-input').value = 4.0;
-            [0, 1, 2, 3].forEach(i => {
-                const el = document.getElementById(`rent-step-${i}`);
-                if (el) el.value = '0';
+            const pInput = document.getElementById('price-text-input');
+            if (pInput) pInput.value = formatThousands(state.price);
+            ['tax-input', 'admin-input', 'tenure-input', 'tenure-slider', 'single-rate-input', 'prop-inf-input'].forEach(id => {
+                const el = document.getElementById(id);
+                if (!el) return;
+                if (id === 'tax-input') el.value = 7;
+                if (id === 'admin-input') el.value = 3;
+                if (id === 'tenure-input' || id === 'tenure-slider') el.value = 15;
+                if (id === 'single-rate-input') el.value = 6.5;
+                if (id === 'prop-inf-input') el.value = 4.0;
             });
+            for (let i = 0; i < 4; i++) {
+                const rEl = document.getElementById(`rent-step-${i}`);
+                const hEl = document.getElementById(`rent-helper-${i}`);
+                if (rEl) rEl.value = '0';
+                if (hEl) hEl.textContent = 'Rp 0 / yr';
+            }
+            applyMixPreset(40, 30, 30);
             renderStepUpInputs();
             updateAll();
+            showToast('Reset to default values.');
         }
 
         // =========================================================================
-        // 6. MASTER UPDATE FUNCTION
+        // 6. MAIN UI RENDER LOOP
         // =========================================================================
         function updateAll() {
-            const activePill = 'active-pill-emerald';
-            const inactivePill = 'inactive-pill-emerald';
-
-            // DP preset button styles
-            const dpMap = { secondary: 'dp-btn-20', developer: 'dp-btn-15', promo: 'dp-btn-0', custom: 'dp-btn-custom' };
-            Object.entries(dpMap).forEach(([mode, id]) => {
-                document.getElementById(id).className = state.dpMode === mode
-                    ? 'text-left px-3 py-2.5 rounded-xl text-xs active-dp-card transition-all'
-                    : 'text-left px-3 py-2.5 rounded-xl text-xs inactive-dp-card transition-all';
-            });
-            document.getElementById('custom-dp-wrapper').classList.toggle('hidden', state.dpMode !== 'custom');
-
-            // Rate mode buttons & panels
-            ['single', 'floating', 'stepup'].forEach(m => {
-                document.getElementById(`rate-mode-${m}`).className =
-                    `py-2 px-1.5 text-[11px] font-bold rounded-lg transition-all text-center leading-tight ${state.rateMode === m ? activePill : inactivePill}`;
-                document.getElementById(`panel-rate-${m}`).classList.toggle('hidden', state.rateMode !== m);
-            });
-
-            // Compute Page 1
             const mort = computeMortgage();
-            document.getElementById('price-helper-badge').textContent = formatHelperBadge(mort.price);
-            document.getElementById('dp-amount-badge').textContent = formatMoney(mort.dpAmount);
-            document.getElementById('tax-amount-lbl').textContent = formatMoney(mort.taxAmount);
-            document.getElementById('admin-amount-lbl').textContent = formatMoney(mort.adminAmount);
 
-            document.getElementById('kpi-p1-upfront').textContent = formatMoney(mort.upfrontCash);
-            document.getElementById('kpi-p1-loan').textContent = formatMoney(mort.loanPrincipal);
-            document.getElementById('kpi-p1-loan-sub').textContent = `${(100 - state.dpPct).toFixed(1)}% LTV financed by bank`;
-            document.getElementById('kpi-p1-bank').textContent = formatMoney(mort.totalPaidToBank);
-            document.getElementById('kpi-p1-bank-sub').textContent = `Includes ${formatMoney(mort.totalInterest)} interest`;
-            document.getElementById('kpi-p1-monthly').textContent = formatMoney(mort.firstYearMonthly);
-            document.getElementById('kpi-p1-monthly-sub').textContent =
-                state.rateMode === 'stepup' ? 'Initial Yr 1–5 installment' : 'Year 1 monthly payment';
+            // Page 1 Labels & Toggle Styles
+            const pBadge = document.getElementById('price-helper-badge');
+            if (pBadge) pBadge.textContent = formatCompactIdr(mort.price);
+            const dpBadge = document.getElementById('dp-amount-badge');
+            if (dpBadge) dpBadge.textContent = formatMoney(mort.dpAmount);
+            const taxLbl = document.getElementById('tax-amount-lbl');
+            if (taxLbl) taxLbl.textContent = formatMoney(mort.taxAmount);
+            const adminLbl = document.getElementById('admin-amount-lbl');
+            if (adminLbl) adminLbl.textContent = formatMoney(mort.adminAmount);
 
-            // Page 2 carried-over capital (respects user override if edited)
-            const lumpSum = state.invLumpSumOverride !== null ? state.invLumpSumOverride : mort.upfrontCash;
-            const monthlyContrib = state.invMonthlyOverride !== null ? state.invMonthlyOverride : mort.firstYearMonthly;
-
-            document.getElementById('inv-lump-input').value = formatRawWithSep(toDisplayNum(lumpSum));
-            document.getElementById('inv-lump-helper').textContent = formatHelperBadge(lumpSum);
-            document.getElementById('inv-monthly-input').value = formatRawWithSep(toDisplayNum(monthlyContrib));
-            document.getElementById('inv-monthly-helper').textContent = formatHelperBadge(monthlyContrib);
-            [0, 1, 2, 3].forEach(i => {
-                const helper = document.getElementById(`rent-helper-${i}`);
-                if (helper) helper.textContent = `${formatHelperBadge(state.annualRentSteps[i] || 0)} / yr`;
+            const dpMap = { secondary: 'dp-btn-20', developer: 'dp-btn-15', promo: 'dp-btn-0', custom: 'dp-btn-custom' };
+            Object.entries(dpMap).forEach(([m, id]) => {
+                const el = document.getElementById(id);
+                if (!el) return;
+                el.className = m === state.dpMode
+                    ? 'active-dp-card text-left px-3 py-2 rounded-xl text-xs transition-all'
+                    : 'inactive-dp-card text-left px-3 py-2 rounded-xl text-xs transition-all';
             });
-            const rentTotalBadge = document.getElementById('rent-total-badge');
-            if (rentTotalBadge) {
-                rentTotalBadge.textContent = `Cumulative Rent (${state.verdictHorizon} yrs): ${formatMoney(getCumulativeRentAtYear(state.verdictHorizon))}`;
+            const customDpWrap = document.getElementById('custom-dp-wrapper');
+            if (customDpWrap) customDpWrap.classList.toggle('hidden', state.dpMode !== 'custom');
+
+            ['single', 'floating', 'stepup'].forEach(m => {
+                const btn = document.getElementById(`rate-mode-${m}`);
+                const pnl = document.getElementById(`panel-rate-${m}`);
+                if (btn) {
+                    btn.className = m === state.rateMode
+                        ? 'active-pill-emerald py-2 px-1.5 text-[11px] rounded-lg transition-all text-center leading-tight'
+                        : 'inactive-pill-emerald py-2 px-1.5 text-[11px] rounded-lg transition-all text-center leading-tight';
+                }
+                if (pnl) pnl.classList.toggle('hidden', m !== state.rateMode);
+            });
+
+            // Page 1 KPIs
+            const kUp = document.getElementById('kpi-p1-upfront');
+            if (kUp) kUp.textContent = formatMoney(mort.upfrontCash);
+            const kLoan = document.getElementById('kpi-p1-loan');
+            if (kLoan) kLoan.textContent = formatMoney(mort.loanPrincipal);
+            const kLoanSub = document.getElementById('kpi-p1-loan-sub');
+            if (kLoanSub) kLoanSub.textContent = `${(100 - state.dpPct).toFixed(1)}% LTV financed by bank`;
+            const kBank = document.getElementById('kpi-p1-bank');
+            if (kBank) kBank.textContent = formatMoney(mort.totalPaidToBank);
+            const kBankSub = document.getElementById('kpi-p1-bank-sub');
+            if (kBankSub) kBankSub.textContent = `Includes ${formatMoney(mort.totalInterest)} interest`;
+            const kMon = document.getElementById('kpi-p1-monthly');
+            if (kMon) kMon.textContent = formatMoney(mort.firstYearMonthly);
+
+            // Step-up summary box
+            const suCard = document.getElementById('stepup-schedule-card');
+            const suGrid = document.getElementById('stepup-schedule-grid');
+            if (suCard && suGrid) {
+                suCard.classList.toggle('hidden', state.rateMode !== 'stepup');
+                if (state.rateMode === 'stepup') {
+                    suGrid.innerHTML = mort.stepUpSummary.map(b => `
+                        <div class="bg-slate-900/60 border border-indigo-200 rounded-xl p-2.5">
+                            <div class="text-[10px] font-bold text-slate-400">${b.label} (${b.rate}%)</div>
+                            <div class="font-extrabold text-white mt-0.5">${formatMoney(b.monthly)}/mo</div>
+                        </div>
+                    `).join('');
+                }
             }
 
-            // Simulate 3 investments + Mixed Portfolio
+            // Page 1 Legend
+            const leg = document.getElementById('upfront-legend');
+            if (leg) {
+                leg.innerHTML = [
+                    { label: `DP (${state.dpPct}%)`, val: mort.dpAmount, cls: 'bg-emerald-500' },
+                    { label: `Tax & Notary (${state.taxPct}%)`, val: mort.taxAmount, cls: 'bg-blue-500' },
+                    { label: `Admin & Ins. (${state.adminPct}%)`, val: mort.adminAmount, cls: 'bg-amber-500' }
+                ].map(item => `
+                    <div class="flex items-center justify-between">
+                        <span class="flex items-center gap-2 text-slate-300"><span class="w-2.5 h-2.5 rounded-full ${item.cls}"></span>${item.label}</span>
+                        <span class="font-bold text-white">${formatMoney(item.val)}</span>
+                    </div>
+                `).join('');
+            }
+
+            // Page 2 Capital Sync
+            const lumpSum = state.invLumpSumOverride !== null ? state.invLumpSumOverride : mort.upfrontCash;
+            const monthlyContrib = state.invMonthlyOverride !== null ? state.invMonthlyOverride : mort.firstYearMonthly;
+            const invLumpInput = document.getElementById('inv-lump-input');
+            const invMonInput = document.getElementById('inv-monthly-input');
+            if (invLumpInput && document.activeElement !== invLumpInput) invLumpInput.value = formatThousands(lumpSum);
+            if (invMonInput && document.activeElement !== invMonInput) invMonInput.value = formatThousands(monthlyContrib);
+            const invLumpHelper = document.getElementById('inv-lump-helper');
+            if (invLumpHelper) invLumpHelper.textContent = formatCompactIdr(lumpSum);
+            const invMonHelper = document.getElementById('inv-monthly-helper');
+            if (invMonHelper) invMonHelper.textContent = formatCompactIdr(monthlyContrib);
+
+            // Mix Portfolio Updates
+            const totalW = state.mixWeights.bonds + state.mixWeights.gold + state.mixWeights.stocks;
+            const mixedRate = getMixedReturnRate();
+            const mixBadge = document.getElementById('mix-total-badge');
+            if (mixBadge) {
+                mixBadge.textContent = `Total: ${totalW}%`;
+                mixBadge.className = totalW === 100
+                    ? 'px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200'
+                    : 'px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-50 text-amber-700 border border-amber-200';
+            }
+            const mixRetEl = document.getElementById('mix-blended-return');
+            if (mixRetEl) mixRetEl.textContent = `${mixedRate.toFixed(2)}%`;
+            const safeW = totalW > 0 ? totalW : 1;
+            const bBar = document.getElementById('mix-bar-bonds');
+            const gBar = document.getElementById('mix-bar-gold');
+            const sBar = document.getElementById('mix-bar-stocks');
+            if (bBar) bBar.style.width = `${(state.mixWeights.bonds / safeW) * 100}%`;
+            if (gBar) gBar.style.width = `${(state.mixWeights.gold / safeW) * 100}%`;
+            if (sBar) sBar.style.width = `${(state.mixWeights.stocks / safeW) * 100}%`;
+
+            // Simulate 20 Years
             const simBonds = simulateInvestment(lumpSum, monthlyContrib, state.returns.bonds, 20);
             const simGold = simulateInvestment(lumpSum, monthlyContrib, state.returns.gold, 20);
             const simStocks = simulateInvestment(lumpSum, monthlyContrib, state.returns.stocks, 20);
-
-            const totalMixW = state.mixWeights.bonds + state.mixWeights.gold + state.mixWeights.stocks;
-            const mixedRate = getMixedReturnRate();
             const simMixed = simulateInvestment(lumpSum, monthlyContrib, mixedRate, 20);
 
-            // Sync Mixed Portfolio UI controls & bar
-            document.getElementById('mix-bonds-input').value = state.mixWeights.bonds;
-            document.getElementById('mix-bonds-slider').value = state.mixWeights.bonds;
-            document.getElementById('mix-gold-input').value = state.mixWeights.gold;
-            document.getElementById('mix-gold-slider').value = state.mixWeights.gold;
-            document.getElementById('mix-stocks-input').value = state.mixWeights.stocks;
-            document.getElementById('mix-stocks-slider').value = state.mixWeights.stocks;
-            document.getElementById('mix-blended-return').textContent = `${mixedRate.toFixed(2)}%`;
-
-            const mixBadge = document.getElementById('mix-total-badge');
-            if (totalMixW === 100) {
-                mixBadge.textContent = 'Total: 100%';
-                mixBadge.className = 'px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200';
-            } else {
-                mixBadge.textContent = `Total: ${totalMixW}% (auto-normalized)`;
-                mixBadge.className = 'px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-50 text-amber-700 border border-amber-200';
+            // Milestone Table
+            const msBody = document.getElementById('inv-milestone-tbody');
+            if (msBody) {
+                const rows = [
+                    { name: `Bonds / SBN (${state.returns.bonds}%)`, arr: simBonds.balances, cls: 'text-blue-700' },
+                    { name: `Gold / USD (${state.returns.gold}%)`, arr: simGold.balances, cls: 'text-amber-700' },
+                    { name: `Stocks / IHSG (${state.returns.stocks}%)`, arr: simStocks.balances, cls: 'text-emerald-700' },
+                    { name: `Mixed Portfolio (${mixedRate.toFixed(2)}%)`, arr: simMixed.balances, cls: 'text-purple-700 font-bold' }
+                ];
+                msBody.innerHTML = rows.map(r => `
+                    <tr class="hover:bg-slate-50 transition-colors">
+                        <td class="py-3 px-5 font-semibold ${r.cls}">${r.name}</td>
+                        <td class="py-3 px-4 text-right">${formatMoney(r.arr[5])}</td>
+                        <td class="py-3 px-4 text-right">${formatMoney(r.arr[10])}</td>
+                        <td class="py-3 px-4 text-right">${formatMoney(r.arr[15])}</td>
+                        <td class="py-3 px-5 text-right font-bold text-white">${formatMoney(r.arr[20])}</td>
+                    </tr>
+                `).join('');
             }
-            const safeW = totalMixW > 0 ? totalMixW : 1;
-            document.getElementById('mix-bar-bonds').style.width = `${(state.mixWeights.bonds / safeW) * 100}%`;
-            document.getElementById('mix-bar-gold').style.width = `${(state.mixWeights.gold / safeW) * 100}%`;
-            document.getElementById('mix-bar-stocks').style.width = `${(state.mixWeights.stocks / safeW) * 100}%`;
 
-            // Page 2 milestone table
-            const rows = [
-                { name: 'Bonds / SBN / Deposit', dot: 'bg-blue-500', sim: simBonds },
-                { name: 'Gold / USD', dot: 'bg-amber-500', sim: simGold },
-                { name: 'Stock Exchange (IHSG)', dot: 'bg-emerald-500', sim: simStocks },
-                { name: `Mixed (${state.mixWeights.bonds}/${state.mixWeights.gold}/${state.mixWeights.stocks})`, dot: 'bg-purple-600', sim: simMixed }
-            ];
-            document.getElementById('inv-milestone-tbody').innerHTML = rows.map(r => `
-                <tr class="hover:bg-slate-50">
-                    <td class="py-3.5 px-5 font-semibold text-slate-900 flex items-center gap-2">
-                        <span class="w-2.5 h-2.5 rounded-full ${r.dot}"></span>${r.name}
-                    </td>
-                    <td class="py-3.5 px-4 text-right text-slate-700">${formatMoney(r.sim.balances[5])}</td>
-                    <td class="py-3.5 px-4 text-right text-slate-700">${formatMoney(r.sim.balances[10])}</td>
-                    <td class="py-3.5 px-4 text-right text-slate-700">${formatMoney(r.sim.balances[15])}</td>
-                    <td class="py-3.5 px-5 text-right font-bold text-slate-900">${formatMoney(r.sim.balances[20])}</td>
-                </tr>
-            `).join('');
-
-            // Page 3 Horizon Pills
-            [10, 15, 20].forEach(yr => {
-                document.getElementById(`verdict-yr-${yr}`).className =
-                    `py-2 text-xs font-bold rounded-lg transition-all ${state.verdictHorizon === yr ? activePill : inactivePill}`;
+            // Page 3 Horizon Pills & Verdict
+            [10, 15, 20].forEach(y => {
+                const btn = document.getElementById(`verdict-yr-${y}`);
+                if (btn) {
+                    btn.className = state.verdictHorizon === y
+                        ? 'active-pill-emerald py-2 text-xs rounded-lg transition-all'
+                        : 'inactive-pill-emerald py-2 text-xs rounded-lg transition-all';
+                }
             });
 
-            // Compute Verdict metrics for 10, 15, 20 years
-            const calcHorizon = yr => {
-                const futureHouse = mort.price * Math.pow(1 + state.propertyInflation / 100, yr);
-                const remLoan = getRemainingLoanAtYear(mort, yr);
-                const buyNowEquity = futureHouse - remLoan;
-                const cumRent = getCumulativeRentAtYear(yr);
-                const bondsNet = simBonds.balances[yr] - cumRent;
-                const goldNet = simGold.balances[yr] - cumRent;
-                const stocksNet = simStocks.balances[yr] - cumRent;
-                const mixedNet = simMixed.balances[yr] - cumRent;
+            const yr = state.verdictHorizon;
+            const futureHouse = mort.price * Math.pow(1 + state.propertyInflation / 100, yr);
+            const remLoan = getRemainingLoanAtYear(mort, yr);
+            const buyNowEquity = futureHouse - remLoan;
+            const cumRent = getCumulativeRentAtYear(yr);
+            const bondsNet = simBonds.balances[yr] - cumRent;
+            const goldNet = simGold.balances[yr] - cumRent;
+            const stocksNet = simStocks.balances[yr] - cumRent;
+            const mixedNet = simMixed.balances[yr] - cumRent;
 
-                const options = [
-                    { label: 'Buy Now (House)', val: buyNowEquity, color: 'bg-indigo-100 text-indigo-800' },
-                    { label: 'Bonds / SBN', val: bondsNet, color: 'bg-blue-100 text-blue-800' },
-                    { label: 'Gold / USD', val: goldNet, color: 'bg-amber-100 text-amber-800' },
-                    { label: 'Stocks (IHSG)', val: stocksNet, color: 'bg-emerald-100 text-emerald-800' },
-                    { label: 'Mixed Portfolio', val: mixedNet, color: 'bg-purple-100 text-purple-800' }
-                ];
-                options.sort((a, b) => b.val - a.val);
-                return { yr, futureHouse, remLoan, buyNowEquity, bondsNet, goldNet, stocksNet, mixedNet, winner: options[0] };
-            };
+            const rentBadge = document.getElementById('rent-total-badge');
+            if (rentBadge) rentBadge.textContent = `Cumulative Rent (${yr} yrs): ${formatMoney(cumRent)}`;
 
-            const hCurrent = calcHorizon(state.verdictHorizon);
-            document.getElementById('verdict-horizon-lbl').textContent = state.verdictHorizon;
-            document.getElementById('proj-yr-lbl').textContent = state.verdictHorizon;
+            const candidates = [
+                { name: 'Buy Now (House)', val: buyNowEquity, badge: 'bg-indigo-100 text-indigo-700' },
+                { name: 'Bonds / SBN', val: bondsNet, badge: 'bg-blue-100 text-blue-700' },
+                { name: 'Gold / USD', val: goldNet, badge: 'bg-amber-100 text-amber-700' },
+                { name: 'Stocks (IHSG)', val: stocksNet, badge: 'bg-emerald-100 text-emerald-700' },
+                { name: 'Mixed Portfolio', val: mixedNet, badge: 'bg-purple-100 text-purple-700' }
+            ].sort((a, b) => b.val - a.val);
+
+            const winner = candidates[0];
+            const runnerUp = candidates[1];
+
+            document.getElementById('verdict-horizon-lbl').textContent = yr;
+            document.getElementById('proj-yr-lbl').textContent = yr;
+            document.getElementById('chart-yr-lbl').textContent = yr;
             document.getElementById('proj-inf-lbl').textContent = state.propertyInflation.toFixed(1);
-            document.getElementById('chart-yr-lbl').textContent = state.verdictHorizon;
+            document.getElementById('verdict-title').textContent = winner.name;
+            document.getElementById('verdict-diff-text').innerHTML =
+                `After <strong>${yr} years</strong>, <strong>${winner.name}</strong> yields an estimated net wealth of <strong>${formatMoney(winner.val)}</strong> &mdash; ahead of ${runnerUp.name} by <strong>${formatMoney(winner.val - runnerUp.val)}</strong> (net of ${formatMoney(cumRent)} cumulative rent).`;
 
-            document.getElementById('kpi-future-house').textContent = formatMoney(hCurrent.futureHouse);
+            document.getElementById('kpi-future-house').textContent = formatMoney(futureHouse);
             document.getElementById('proj-today-price').textContent = formatMoney(mort.price);
-            document.getElementById('proj-rem-loan').textContent = formatMoney(hCurrent.remLoan);
-            document.getElementById('proj-net-equity').textContent = formatMoney(hCurrent.buyNowEquity);
+            document.getElementById('proj-rem-loan').textContent = formatMoney(remLoan);
+            document.getElementById('proj-net-equity').textContent = formatMoney(buyNowEquity);
 
-            document.getElementById('verdict-title').textContent = hCurrent.winner.label;
-            const diffVsBuy = hCurrent.winner.val - hCurrent.buyNowEquity;
-            document.getElementById('verdict-diff-text').textContent = hCurrent.winner.label === 'Buy Now (House)'
-                ? `Buying now produces the highest net wealth at Year ${state.verdictHorizon}, building ${formatMoney(hCurrent.buyNowEquity)} in net property equity after deducting any remaining loan balance.`
-                : `${hCurrent.winner.label} outperforms buying now by ${formatMoney(diffVsBuy)} in net wealth at Year ${state.verdictHorizon} (${formatMoney(hCurrent.winner.val)} vs. ${formatMoney(hCurrent.buyNowEquity)} home equity).`;
+            // Verdict Table (10, 15, 20 yrs)
+            const vBody = document.getElementById('verdict-summary-tbody');
+            if (vBody) {
+                vBody.innerHTML = [10, 15, 20].map(h => {
+                    const fh = mort.price * Math.pow(1 + state.propertyInflation / 100, h);
+                    const rl = getRemainingLoanAtYear(mort, h);
+                    const bEq = fh - rl;
+                    const cr = getCumulativeRentAtYear(h);
+                    const bN = simBonds.balances[h] - cr;
+                    const gN = simGold.balances[h] - cr;
+                    const sN = simStocks.balances[h] - cr;
+                    const mN = simMixed.balances[h] - cr;
+                    const best = [
+                        { name: 'Buy Now (House)', val: bEq, badge: 'bg-indigo-100 text-indigo-700' },
+                        { name: 'Bonds / SBN', val: bN, badge: 'bg-blue-100 text-blue-700' },
+                        { name: 'Gold / USD', val: gN, badge: 'bg-amber-100 text-amber-700' },
+                        { name: 'Stocks (IHSG)', val: sN, badge: 'bg-emerald-100 text-emerald-700' },
+                        { name: 'Mixed Portfolio', val: mN, badge: 'bg-purple-100 text-purple-700' }
+                    ].sort((a, b) => b.val - a.val)[0];
+                    return `
+                        <tr class="hover:bg-slate-50 transition-colors">
+                            <td class="py-3.5 px-4 font-bold text-white">${h} Years</td>
+                            <td class="py-3.5 px-3 text-right">${formatMoney(fh)}</td>
+                            <td class="py-3.5 px-3 text-right font-semibold text-indigo-700">${formatMoney(bEq)}</td>
+                            <td class="py-3.5 px-3 text-right">${formatMoney(bN)}</td>
+                            <td class="py-3.5 px-3 text-right">${formatMoney(gN)}</td>
+                            <td class="py-3.5 px-3 text-right">${formatMoney(sN)}</td>
+                            <td class="py-3.5 px-3 text-right font-semibold text-purple-700">${formatMoney(mN)}</td>
+                            <td class="py-3.5 px-4 text-right">
+                                <span class="inline-block px-2.5 py-1 rounded-full text-[11px] ${best.badge}">${best.name}</span>
+                            </td>
+                        </tr>
+                    `;
+                }).join('');
+            }
 
-            // Verdict 10/15/20 Table
-            document.getElementById('verdict-summary-tbody').innerHTML = [10, 15, 20].map(yr => {
-                const d = calcHorizon(yr);
-                return `
-                    <tr class="${yr === state.verdictHorizon ? 'bg-indigo-50/40' : 'hover:bg-slate-50'}">
-                        <td class="py-3.5 px-4 font-bold text-slate-900">${yr} Years</td>
-                        <td class="py-3.5 px-3 text-right text-slate-600">${formatMoney(d.futureHouse)}</td>
-                        <td class="py-3.5 px-3 text-right font-semibold text-indigo-700">${formatMoney(d.buyNowEquity)}</td>
-                        <td class="py-3.5 px-3 text-right text-slate-700">${formatMoney(d.bondsNet)}</td>
-                        <td class="py-3.5 px-3 text-right text-slate-700">${formatMoney(d.goldNet)}</td>
-                        <td class="py-3.5 px-3 text-right text-slate-700">${formatMoney(d.stocksNet)}</td>
-                        <td class="py-3.5 px-3 text-right font-semibold text-purple-700">${formatMoney(d.mixedNet)}</td>
-                        <td class="py-3.5 px-4 text-right">
-                            <span class="inline-flex px-2.5 py-0.5 rounded-full text-[11px] font-bold ${d.winner.color}">${d.winner.label}</span>
-                        </td>
-                    </tr>
-                `;
-            }).join('');
-
-            // Render Charts
-            renderPage1Charts(mort);
-            renderPage2Chart(simBonds, simGold, simStocks, simMixed);
-            renderPage3Chart(hCurrent);
+            renderCharts(mort, simBonds, simGold, simStocks, simMixed, {
+                yr, buyNowEquity, bondsNet, goldNet, stocksNet, mixedNet
+            });
         }
 
         // =========================================================================
-        // 7. CHART.JS RENDERERS
+        // 7. CHARTS
         // =========================================================================
-        function renderPage1Charts(mort) {
-            const legendItems = [
-                { label: `DP (${state.dpPct.toFixed(1)}%)`, val: mort.dpAmount, color: 'bg-indigo-600' },
-                { label: `Tax/Notary (${state.taxPct.toFixed(1)}%)`, val: mort.taxAmount, color: 'bg-emerald-500' },
-                { label: `Admin/Ins. (${state.adminPct.toFixed(1)}%)`, val: mort.adminAmount, color: 'bg-amber-500' }
-            ];
-            document.getElementById('upfront-legend').innerHTML = legendItems.map(i => `
-                <div class="flex justify-between items-center">
-                    <span class="flex items-center gap-1.5 text-slate-600"><span class="w-2.5 h-2.5 rounded-full ${i.color}"></span>${i.label}</span>
-                    <span class="font-bold text-slate-900">${formatMoney(i.val)}</span>
-                </div>
-            `).join('');
+        function renderCharts(mort, simBonds, simGold, simStocks, simMixed, verdict) {
+            if (typeof Chart === 'undefined') return;
 
-            const dData = [toDisplayNum(mort.dpAmount), toDisplayNum(mort.taxAmount), toDisplayNum(mort.adminAmount)];
-            if (upfrontChart) {
-                upfrontChart.data.datasets[0].data = dData;
-                upfrontChart.update();
-            } else {
-                upfrontChart = new Chart(document.getElementById('upfrontDoughnutChart'), {
-                    type: 'doughnut',
-                    data: {
-                        labels: ['Down Payment', 'Tax & Notary', 'Admin & Ins.'],
-                        datasets: [{ data: dData, backgroundColor: ['#4f46e5', '#10b981', '#f59e0b'], borderWidth: 2, borderColor: '#fff' }]
-                    },
-                    options: { responsive: true, maintainAspectRatio: false, cutout: '65%', plugins: { legend: { display: false } } }
-                });
+            // 1. Upfront Doughnut
+            const c1 = document.getElementById('upfrontDoughnutChart');
+            if (c1) {
+                const data1 = [mort.dpAmount, mort.taxAmount, mort.adminAmount];
+                if (charts.upfront) {
+                    charts.upfront.data.datasets[0].data = data1;
+                    charts.upfront.update();
+                } else {
+                    charts.upfront = new Chart(c1.getContext('2d'), {
+                        type: 'doughnut',
+                        data: {
+                            labels: ['DP', 'Tax & Notary', 'Admin & Ins.'],
+                            datasets: [{ data: data1, backgroundColor: ['#10b981', '#3b82f6', '#f59e0b'], borderWidth: 0 }]
+                        },
+                        options: {
+                            responsive: true, maintainAspectRatio: false, cutout: '68%',
+                            plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => ` ${ctx.label}: ${formatMoney(ctx.parsed)}` } } }
+                        }
+                    });
+                }
             }
 
-            const labels = mort.yearlySchedule.map(r => `Y${r.year}`);
-            const pData = mort.yearlySchedule.map(r => toDisplayNum(r.principalPaid));
-            const iData = mort.yearlySchedule.map(r => toDisplayNum(r.interestPaid));
-            if (annualAmortChart) {
-                annualAmortChart.data.labels = labels;
-                annualAmortChart.data.datasets[0].data = pData;
-                annualAmortChart.data.datasets[1].data = iData;
-                annualAmortChart.update();
-            } else {
-                annualAmortChart = new Chart(document.getElementById('annualAmortChart'), {
-                    type: 'bar',
-                    data: {
-                        labels,
-                        datasets: [
-                            { label: 'Principal Paid', data: pData, backgroundColor: '#4f46e5', stack: 'yr' },
-                            { label: 'Interest Paid', data: iData, backgroundColor: '#fbbf24', stack: 'yr' }
-                        ]
-                    },
-                    options: {
-                        responsive: true,
-                        maintainAspectRatio: false,
-                        plugins: { legend: { position: 'bottom', labels: { boxWidth: 10, font: { family: 'Inter', size: 11 } } } },
-                        scales: {
-                            x: { stacked: true, grid: { display: false }, ticks: { font: { size: 10 } } },
-                            y: { stacked: true, grid: { color: '#f1f5f9' }, ticks: { callback: formatAxisTick, font: { size: 10 } } }
+            // 2. Annual Amortization Stacked Bar
+            const c2 = document.getElementById('annualAmortChart');
+            if (c2) {
+                const labels = mort.yearlySchedule.map(r => `Y${r.year}`);
+                const pData = mort.yearlySchedule.map(r => r.principalPaid);
+                const iData = mort.yearlySchedule.map(r => r.interestPaid);
+                if (charts.amort) {
+                    charts.amort.data.labels = labels;
+                    charts.amort.data.datasets[0].data = pData;
+                    charts.amort.data.datasets[1].data = iData;
+                    charts.amort.update();
+                } else {
+                    charts.amort = new Chart(c2.getContext('2d'), {
+                        type: 'bar',
+                        data: {
+                            labels,
+                            datasets: [
+                                { label: 'Principal', data: pData, backgroundColor: '#10b981', stack: 'a' },
+                                { label: 'Interest', data: iData, backgroundColor: '#f59e0b', stack: 'a' }
+                            ]
+                        },
+                        options: {
+                            responsive: true, maintainAspectRatio: false,
+                            scales: { x: { stacked: true, grid: { display: false } }, y: { stacked: true, ticks: { callback: formatAxisTick } } },
+                            plugins: { legend: { position: 'bottom' }, tooltip: { callbacks: { label: ctx => ` ${ctx.dataset.label}: ${formatMoney(ctx.parsed.y)}` } } }
                         }
-                    }
-                });
+                    });
+                }
+            }
+
+            // 3. Investment Growth Line Chart
+            const c3 = document.getElementById('invLineChart');
+            if (c3) {
+                const yrLabels = Array.from({ length: 21 }, (_, i) => i === 0 ? 'Now' : `Y${i}`);
+                const ds = [
+                    { label: 'Bonds / SBN', data: simBonds.balances, borderColor: '#3b82f6', tension: 0.25, borderWidth: 2, pointRadius: 1.5 },
+                    { label: 'Gold / USD', data: simGold.balances, borderColor: '#f59e0b', tension: 0.25, borderWidth: 2, pointRadius: 1.5 },
+                    { label: 'Stocks (IHSG)', data: simStocks.balances, borderColor: '#10b981', tension: 0.25, borderWidth: 2, pointRadius: 1.5 },
+                    { label: 'Mixed Portfolio', data: simMixed.balances, borderColor: '#a855f7', tension: 0.25, borderWidth: 2.5, pointRadius: 2 },
+                    { label: 'Contributed', data: simBonds.contributions, borderColor: '#64748b', borderDash: [4, 4], tension: 0, borderWidth: 1.5, pointRadius: 0 }
+                ];
+                if (charts.invLine) {
+                    charts.invLine.data.datasets.forEach((d, idx) => { d.data = ds[idx].data; });
+                    charts.invLine.update();
+                } else {
+                    charts.invLine = new Chart(c3.getContext('2d'), {
+                        type: 'line',
+                        data: { labels: yrLabels, datasets: ds },
+                        options: {
+                            responsive: true, maintainAspectRatio: false,
+                            interaction: { mode: 'index', intersect: false },
+                            scales: { x: { grid: { display: false } }, y: { ticks: { callback: formatAxisTick } } },
+                            plugins: { legend: { position: 'bottom' }, tooltip: { callbacks: { label: ctx => ` ${ctx.dataset.label}: ${formatMoney(ctx.parsed.y)}` } } }
+                        }
+                    });
+                }
+            }
+
+            // 4. Verdict Bar Chart
+            const c4 = document.getElementById('verdictBarChart');
+            if (c4) {
+                const vData = [verdict.buyNowEquity, verdict.bondsNet, verdict.goldNet, verdict.stocksNet, verdict.mixedNet];
+                if (charts.verdictBar) {
+                    charts.verdictBar.data.datasets[0].data = vData;
+                    charts.verdictBar.update();
+                } else {
+                    charts.verdictBar = new Chart(c4.getContext('2d'), {
+                        type: 'bar',
+                        data: {
+                            labels: ['Buy Now Equity', 'Bonds / SBN', 'Gold / USD', 'Stocks (IHSG)', 'Mixed Portfolio'],
+                            datasets: [{
+                                label: 'Net Wealth',
+                                data: vData,
+                                backgroundColor: ['#10b981', '#3b82f6', '#f59e0b', '#34d399', '#a855f7'],
+                                borderRadius: 8
+                            }]
+                        },
+                        options: {
+                            responsive: true, maintainAspectRatio: false,
+                            scales: { x: { grid: { display: false } }, y: { ticks: { callback: formatAxisTick } } },
+                            plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => ` ${formatMoney(ctx.parsed.y)}` } } }
+                        }
+                    });
+                }
             }
         }
-        function renderPage2Chart(simBonds, simGold, simStocks, simMixed) {
-            const labels = Array.from({ length: 21 }, (_, i) => `Y${i}`);
-            const ds = [
-                { label: 'Total Contributed', data: simBonds.contribs.map(toDisplayNum), borderColor: '#94a3b8', borderDash: [5, 5], borderWidth: 2, pointRadius: 0 },
-                { label: 'Bonds / SBN', data: simBonds.balances.map(toDisplayNum), borderColor: '#2563eb', borderWidth: 2.5, pointRadius: 2, tension: 0.25 },
-                { label: 'Gold / USD', data: simGold.balances.map(toDisplayNum), borderColor: '#d97706', borderWidth: 2.5, pointRadius: 2, tension: 0.25 },
-                { label: 'Stocks (IHSG)', data: simStocks.balances.map(toDisplayNum), borderColor: '#059669', borderWidth: 2.5, pointRadius: 2, tension: 0.25 },
-                { label: 'Mixed Portfolio', data: simMixed.balances.map(toDisplayNum), borderColor: '#9333ea', borderWidth: 3, borderDash: [4, 2], pointRadius: 2.5, tension: 0.25 }
-            ];
-            if (invLineChart) {
-                invLineChart.data.datasets.forEach((d, idx) => { d.data = ds[idx].data; });
-                invLineChart.update();
-            } else {
-                invLineChart = new Chart(document.getElementById('invLineChart'), {
-                    type: 'line',
-                    data: { labels, datasets: ds },
-                    options: {
-                        responsive: true,
-                        maintainAspectRatio: false,
-                        interaction: { mode: 'index', intersect: false },
-                        plugins: { legend: { position: 'bottom', labels: { usePointStyle: true, boxWidth: 8, font: { family: 'Inter', size: 12 } } } },
-                        scales: {
-                            x: { grid: { display: false } },
-                            y: { grid: { color: '#f1f5f9' }, ticks: { callback: formatAxisTick } }
-                        }
-                    }
-                });
-            }
-        }
-
-        function renderPage3Chart(h) {
-            const data = [toDisplayNum(h.buyNowEquity), toDisplayNum(h.bondsNet), toDisplayNum(h.goldNet), toDisplayNum(h.stocksNet), toDisplayNum(h.mixedNet)];
-            if (verdictBarChart) {
-                verdictBarChart.data.datasets[0].data = data;
-                verdictBarChart.update();
-            } else {
-                verdictBarChart = new Chart(document.getElementById('verdictBarChart'), {
-                    type: 'bar',
-                    data: {
-                        labels: ['Buy Now Equity', 'Bonds / SBN', 'Gold / USD', 'Stocks (IHSG)', 'Mixed Portfolio'],
-                        datasets: [{
-                            label: 'Net Wealth',
-                            data,
-                            backgroundColor: ['#4f46e5', '#2563eb', '#d97706', '#059669', '#9333ea'],
-                            borderRadius: 10
-                        }]
-                    },
-                    options: {
-                        responsive: true,
-                        maintainAspectRatio: false,
-                        plugins: { legend: { display: false } },
-                        scales: {
-                            x: { grid: { display: false } },
-                            y: { grid: { color: '#f1f5f9' }, ticks: { callback: formatAxisTick } }
-                        }
-                    }
-                });
-            }
-        }
-
         // =========================================================================
-        // 8. REPORT EXPORT FEATURES (PDF/PRINT, CSV, COPY SUMMARY)
+        // 8. REPORT EXPORT FEATURES (TEXT SUMMARY)
         // =========================================================================
         function showToast(msg) {
             const toast = document.getElementById('toast-notification');
@@ -1748,73 +1741,6 @@
                 toast.classList.add('hidden');
                 toast.classList.remove('flex');
             }, 2600);
-        }
-
-        function downloadPdfReport() {
-            const now = new Date().toLocaleString('en-GB', {
-                day: '2-digit', month: 'short', year: 'numeric',
-                hour: '2-digit', minute: '2-digit'
-            });
-            document.getElementById('print-timestamp-header').textContent = `Generated: ${now}`;
-            window.print();
-        }
-
-        function exportCsvReport() {
-            const mort = computeMortgage();
-            const lumpSum = state.invLumpSumOverride !== null ? state.invLumpSumOverride : mort.upfrontCash;
-            const monthlyContrib = state.invMonthlyOverride !== null ? state.invMonthlyOverride : mort.firstYearMonthly;
-            const simBonds = simulateInvestment(lumpSum, monthlyContrib, state.returns.bonds, 20);
-            const simGold = simulateInvestment(lumpSum, monthlyContrib, state.returns.gold, 20);
-            const simStocks = simulateInvestment(lumpSum, monthlyContrib, state.returns.stocks, 20);
-            const simMixed = simulateInvestment(lumpSum, monthlyContrib, getMixedReturnRate(), 20);
-
-            const curr = state.currency;
-            const headers = [
-                'Year',
-                `Property Value (${curr})`,
-                `Remaining KPR (${curr})`,
-                `Net Equity Buy Now (${curr})`,
-                `Conservative Portfolio (${curr})`,
-                `Gold/USD Portfolio (${curr})`,
-                `Stock Portfolio (${curr})`,
-                `Mixed Portfolio (${curr})`
-            ];
-
-            const lines = [
-                `"Finance Tool | Buy Now vs Invest Calculator by Jordi Adrianto"`,
-                `"Currency: ${curr} | Property Price: ${toDisplayNum(mort.price)} | DP: ${state.dpPct}% | Tenure: ${mort.tenureYears} yrs | Property Inflation: ${state.propertyInflation}%"`,
-                '',
-                headers.join(',')
-            ];
-
-            for (let y = 0; y <= 20; y++) {
-                const propVal = mort.price * Math.pow(1 + state.propertyInflation / 100, y);
-                const remLoan = y === 0 ? mort.loanPrincipal : getRemainingLoanAtYear(mort, y);
-                const netEquity = propVal - remLoan;
-                const cumRent = getCumulativeRentAtYear(y);
-
-                lines.push([
-                    y,
-                    toDisplayNum(propVal),
-                    toDisplayNum(remLoan),
-                    toDisplayNum(netEquity),
-                    toDisplayNum(simBonds.balances[y] - cumRent),
-                    toDisplayNum(simGold.balances[y] - cumRent),
-                    toDisplayNum(simStocks.balances[y] - cumRent),
-                    toDisplayNum(simMixed.balances[y] - cumRent)
-                ].join(','));
-            }
-
-            const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
-            const url = URL.createObjectURL(blob);
-            const link = document.createElement('a');
-            link.href = url;
-            link.download = `Buy-Now-vs-Invest-Report-Jordi-Adrianto.csv`;
-            document.body.appendChild(link);
-            link.click();
-            document.body.removeChild(link);
-            URL.revokeObjectURL(url);
-            showToast('CSV report downloaded!');
         }
 
         function copyExecutiveSummary() {
