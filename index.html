@@ -232,6 +232,14 @@
                 </p>
             </div>
             <div class="no-print flex flex-wrap items-center gap-2 self-start md:self-auto">
+                <!-- Reopen Welcome / Guide Button -->
+                <button type="button" onclick="goToWelcome()"
+                    class="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-emerald-300 bg-emerald-950/60 border border-emerald-700/60 rounded-xl hover:bg-emerald-900/60 transition-colors shadow-sm">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+                    </svg>
+                    Guide
+                </button>
                 <!-- Full vs Short (Jt/M) Number Format Toggle -->
                 <div class="inline-flex items-center p-1 bg-slate-100 border border-slate-200 rounded-xl" role="group" aria-label="Number format">
                     <button id="btn-fmt-full" type="button" onclick="setDisplayMode('full')"
@@ -262,7 +270,7 @@
         </header>
 
         <!-- TOP 3-STEP NAVIGATION STEPPER -->
-        <nav class="no-print bg-white border border-slate-200 rounded-2xl p-1.5 shadow-sm grid grid-cols-1 sm:grid-cols-3 gap-1.5" aria-label="Calculator steps">
+        <nav id="main-stepper" class="no-print hidden bg-white border border-slate-200 rounded-2xl p-1.5 shadow-sm grid grid-cols-1 sm:grid-cols-3 gap-1.5" aria-label="Calculator steps">
             <button type="button" id="step-tab-1" onclick="goToStep(1)"
                 class="flex items-center gap-3 px-4 py-3 rounded-xl text-left bg-slate-900 text-white shadow-sm transition-all">
                 <span id="step-badge-1" class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-extrabold shrink-0 bg-indigo-500 text-white">1</span>
@@ -290,9 +298,215 @@
         </nav>
 
         <!-- ===================================================================== -->
+        <!-- PAGE 0: WELCOME PAGE & BEGINNER'S GUIDE                               -->
+        <!-- ===================================================================== -->
+        <section id="page-0" class="space-y-6">
+            <!-- Hero Welcome Card -->
+            <div class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-10 text-center space-y-4">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-bold">
+                    Welcome &bull; Free Financial Planning Tool
+                </div>
+                <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-900">
+                    Should you buy a house now,<br class="hidden sm:inline"> or invest the money first?
+                </h2>
+                <p class="text-sm sm:text-base text-slate-600 max-w-2xl mx-auto leading-relaxed">
+                    New to mortgages (KPR) or investing? Start with a quick 2-minute guide—or jump straight into the calculator if you've been here before.
+                </p>
+
+                <!-- 3 Choice Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-4 text-left">
+                    <button type="button" onclick="openWelcomeSection('concepts')"
+                        class="group bg-slate-50 border border-slate-200 hover:border-emerald-400 rounded-2xl p-5 transition-all flex flex-col justify-between space-y-3">
+                        <div class="space-y-2">
+                            <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 font-bold text-sm">1</span>
+                            <h3 class="text-base font-bold text-slate-900 group-hover:text-emerald-300 transition-colors">Learn Concepts &amp; Terms</h3>
+                            <p class="text-xs text-slate-600 leading-relaxed">
+                                Understand KPR, Fixed vs. Floating vs. Step-Up rates, Tax &amp; Admin fees, and Bonds vs. Gold/USD vs. Stocks.
+                            </p>
+                        </div>
+                        <span class="text-xs font-bold text-emerald-400 inline-flex items-center gap-1">Read the basics →</span>
+                    </button>
+
+                    <button type="button" onclick="openWelcomeSection('how')"
+                        class="group bg-slate-50 border border-slate-200 hover:border-emerald-400 rounded-2xl p-5 transition-all flex flex-col justify-between space-y-3">
+                        <div class="space-y-2">
+                            <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-blue-500/15 text-blue-300 border border-blue-500/30 font-bold text-sm">2</span>
+                            <h3 class="text-base font-bold text-slate-900 group-hover:text-blue-300 transition-colors">How the Calculator Works</h3>
+                            <p class="text-xs text-slate-600 leading-relaxed">
+                                A quick walkthrough of the 3 steps: setting your house budget, comparing investments, and reading your 10/15/20-year verdict.
+                            </p>
+                        </div>
+                        <span class="text-xs font-bold text-blue-300 inline-flex items-center gap-1">See walkthrough →</span>
+                    </button>
+
+                    <button type="button" onclick="goToStep(1)"
+                        class="group bg-emerald-600 hover:bg-emerald-500 border border-emerald-400 rounded-2xl p-5 transition-all flex flex-col justify-between space-y-3 text-left">
+                        <div class="space-y-2">
+                            <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-slate-950/30 text-white font-bold text-sm">3</span>
+                            <h3 class="text-base font-extrabold text-white">Go Straight to Calculator</h3>
+                            <p class="text-xs text-emerald-50 leading-relaxed">
+                                Already familiar with KPR and investment terms? Skip the intro and start running your numbers right away.
+                            </p>
+                        </div>
+                        <span class="text-xs font-extrabold text-white inline-flex items-center gap-1">Start Step 1 →</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Concepts & Terminology Guide Panel -->
+            <div id="welcome-concepts-panel" class="hidden space-y-5">
+                <div class="flex items-center justify-between">
+                    <h3 class="text-lg font-extrabold text-slate-900">Mortgage (KPR) &amp; Investment Basics</h3>
+                    <button type="button" onclick="goToStep(1)"
+                        class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition-colors">
+                        Ready? Open Calculator →
+                    </button>
+                </div>
+
+                <!-- KPR & Interest Rate Modes -->
+                <div class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 space-y-4">
+                    <div>
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">Part A &bull; Buying a House</span>
+                        <h4 class="text-base font-bold text-slate-900 mt-0.5">How KPR (Mortgage) Works</h4>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
+                            Instead of paying 100% of a house price upfront, you pay a <strong class="text-slate-900">Down Payment (DP)</strong> (typically 15% for developer houses, 20% for secondary/resale houses, or 0% during developer promos). The bank lends you the rest, and you repay the <strong class="text-slate-900">principal + interest</strong> every month over your chosen tenure (e.g., 10, 15, or 20 years).
+                        </p>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
+                        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-1.5">
+                            <div class="text-xs font-bold text-emerald-400">Single Fixed Rate</div>
+                            <p class="text-xs text-slate-600 leading-relaxed">
+                                Your interest rate stays the <strong class="text-slate-900">exact same</strong> from year 1 until the loan is paid off. Easiest to budget because your monthly payment never changes.
+                            </p>
+                        </div>
+                        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-1.5">
+                            <div class="text-xs font-bold text-amber-400">Fixed + Floating Rate</div>
+                            <p class="text-xs text-slate-600 leading-relaxed">
+                                You get a low promo rate for the first few years (e.g., 3 years), then it switches to a <strong class="text-slate-900">floating market rate</strong> (often higher, ~9%–12%) for the rest of the tenure.
+                            </p>
+                        </div>
+                        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-1.5">
+                            <div class="text-xs font-bold text-blue-300">5-Year Step-Up Fixed</div>
+                            <p class="text-xs text-slate-600 leading-relaxed">
+                                A middle ground: your interest rate is locked in <strong class="text-slate-900">5-year blocks</strong> and steps up gradually every 5 years (e.g., 5.5% → 7.5% → 9.5%), giving predictable jumps.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tax & Administration Fees -->
+                <div class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 space-y-3">
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-amber-400">Part B &bull; Hidden Upfront Costs</span>
+                    <h4 class="text-base font-bold text-slate-900">Tax, Notary &amp; Administration Fees (Common 10% Cash Spare)</h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs text-slate-600 leading-relaxed">
+                        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+                            <div class="font-bold text-slate-900 mb-1">Tax &amp; Notary (~7% default)</div>
+                            Covers buyer property tax (<strong class="text-slate-900">BPHTB</strong>), deed of sale (<strong class="text-slate-900">AJB</strong>), notary/PPAT fees, and title transfer (<strong class="text-slate-900">balik nama</strong>). Always paid upfront—not covered by the bank loan.
+                        </div>
+                        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+                            <div class="font-bold text-slate-900 mb-1">Admin, Insurance &amp; Others (~3% default)</div>
+                            Covers bank <strong class="text-slate-900">provisi</strong> &amp; admin fees, property appraisal, and mandatory <strong class="text-slate-900">life &amp; fire insurance</strong> required by the KPR bank.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Investment Classes -->
+                <div class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 space-y-4">
+                    <div>
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-purple-300">Part C &bull; Investing Instead</span>
+                        <h4 class="text-base font-bold text-slate-900 mt-0.5">Bonds / SBN vs. Gold / USD vs. Stock Exchange</h4>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="bg-blue-50/40 border border-blue-200 rounded-xl p-4 space-y-1.5">
+                            <div class="text-xs font-bold text-blue-300">Bonds / SBN / Deposit</div>
+                            <div class="text-[11px] text-slate-400">Conservative &bull; Lowest Risk</div>
+                            <p class="text-xs text-slate-600 leading-relaxed">
+                                Lending your money to the government (SBN/ORI) or a bank (Deposito) in exchange for predictable, steady interest. Lower upside, but very stable.
+                            </p>
+                        </div>
+                        <div class="bg-amber-50/40 border border-amber-200 rounded-xl p-4 space-y-1.5">
+                            <div class="text-xs font-bold text-amber-300">Gold / USD</div>
+                            <div class="text-[11px] text-slate-400">Liquid Real Asset &bull; Inflation Hedge</div>
+                            <p class="text-xs text-slate-600 leading-relaxed">
+                                Doesn't pay monthly interest, but helps protect your wealth from Rupiah depreciation and inflation—while remaining quick to sell when needed.
+                            </p>
+                        </div>
+                        <div class="bg-emerald-50/40 border border-emerald-200 rounded-xl p-4 space-y-1.5">
+                            <div class="text-xs font-bold text-emerald-300">Stock Exchange (IHSG)</div>
+                            <div class="text-[11px] text-slate-400">Self-Directed &bull; Higher Risk &amp; Return</div>
+                            <p class="text-xs text-slate-600 leading-relaxed">
+                                Buying shares of public companies yourself (or an index fund). Offers the highest long-term growth potential, but prices can swing sharply up and down in the short term.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- How the Calculator Works Panel -->
+            <div id="welcome-how-panel" class="hidden bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 space-y-5">
+                <div class="flex items-center justify-between">
+                    <h3 class="text-lg font-extrabold text-slate-900">How This Calculator Works (3 Simple Steps)</h3>
+                    <button type="button" onclick="goToStep(1)"
+                        class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition-colors">
+                        Start Step 1 →
+                    </button>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2">
+                        <span class="inline-block px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300 text-[11px] font-bold">Step 1</span>
+                        <h4 class="text-sm font-bold text-slate-900">House &amp; KPR</h4>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            Enter the property price, choose your DP preset (20% / 15% / 0% / Custom), loan tenure, and interest structure. You'll see the exact upfront cash and monthly KPR needed.
+                        </p>
+                    </div>
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2">
+                        <span class="inline-block px-2 py-0.5 rounded-md bg-blue-500/20 text-blue-300 text-[11px] font-bold">Step 2</span>
+                        <h4 class="text-sm font-bold text-slate-900">Investment Comparison</h4>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            The upfront cash and monthly KPR are auto-carried over. Compare investing them into Bonds/SBN, Gold/USD, Stocks, or a custom Mixed Portfolio.
+                        </p>
+                    </div>
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2">
+                        <span class="inline-block px-2 py-0.5 rounded-md bg-purple-500/20 text-purple-300 text-[11px] font-bold">Step 3</span>
+                        <h4 class="text-sm font-bold text-slate-900">10 / 15 / 20-Yr Verdict</h4>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            Factor in property inflation and annual rent (in 5-year steps). See which option leaves you with the highest net wealth—and copy the text summary anytime.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
         <!-- PAGE 1: HOUSE PURCHASE CASH & CASHFLOW                                -->
         <!-- ===================================================================== -->
-        <section id="page-1" class="space-y-6">
+        <section id="page-1" class="hidden space-y-6">
+            <!-- Collapsible Step-by-Step Navigator (Step 1) -->
+            <div id="nav-guide-1" class="no-print bg-emerald-50/40 border border-emerald-200 rounded-2xl p-4 sm:p-5 flex items-start justify-between gap-4">
+                <div class="space-y-1.5">
+                    <div class="flex items-center gap-2">
+                        <span class="px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300 text-[11px] font-bold uppercase tracking-wider">Quick Navigator &bull; Step 1 of 3</span>
+                        <span class="text-xs font-bold text-slate-900">What to fill in here</span>
+                    </div>
+                    <ol class="text-xs text-slate-600 list-decimal list-inside space-y-1 leading-relaxed">
+                        <li>Enter your target <strong class="text-slate-900">Property Price</strong> (commas/dots are added automatically).</li>
+                        <li>Pick a <strong class="text-slate-900">Down Payment (DP)</strong> preset (20% secondary, 15% developer, 0% promo, or Custom).</li>
+                        <li>Leave <strong class="text-slate-900">Tax/Notary (7%)</strong> &amp; <strong class="text-slate-900">Admin/Insurance (3%)</strong> as default—or edit them to match your quote.</li>
+                        <li>Set your <strong class="text-slate-900">Loan Tenure</strong> and <strong class="text-slate-900">Interest Rate Mode</strong> (Single Fixed, Fixed + Floating, or 5-Yr Step-Up).</li>
+                    </ol>
+                </div>
+                <button type="button" onclick="toggleStepNavigator(false)" aria-label="Close navigator"
+                    class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-900/60 hover:bg-slate-800 border border-slate-700 text-slate-300 hover:text-white text-[11px] font-semibold transition-colors">
+                    ✕ Close
+                </button>
+            </div>
+            <div id="nav-guide-toggle-1" class="no-print hidden flex justify-end -mb-3">
+                <button type="button" onclick="toggleStepNavigator(true)"
+                    class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-emerald-50/40 hover:bg-emerald-50/70 border border-emerald-200 text-emerald-300 text-[11px] font-semibold transition-colors">
+                    ? Show Step-by-Step Guide
+                </button>
+            </div>
+
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
                 <!-- LEFT: Inputs -->
                 <div class="lg:col-span-5 space-y-5">
@@ -556,6 +770,31 @@
         <!-- PAGE 2: INVESTMENT COMPARISON                                         -->
         <!-- ===================================================================== -->
         <section id="page-2" class="hidden space-y-6">
+            <!-- Collapsible Step-by-Step Navigator (Step 2) -->
+            <div id="nav-guide-2" class="no-print bg-blue-50/40 border border-blue-200 rounded-2xl p-4 sm:p-5 flex items-start justify-between gap-4">
+                <div class="space-y-1.5">
+                    <div class="flex items-center gap-2">
+                        <span class="px-2 py-0.5 rounded-md bg-blue-500/20 text-blue-300 text-[11px] font-bold uppercase tracking-wider">Quick Navigator &bull; Step 2 of 3</span>
+                        <span class="text-xs font-bold text-slate-900">What to fill in here</span>
+                    </div>
+                    <ol class="text-xs text-slate-600 list-decimal list-inside space-y-1 leading-relaxed">
+                        <li>Your <strong class="text-slate-900">Initial Lump Sum</strong> &amp; <strong class="text-slate-900">Monthly Contribution</strong> are auto-copied from Step 1 (override them if needed).</li>
+                        <li>Adjust the <strong class="text-slate-900">Expected Annual Return (%)</strong> for Bonds/SBN, Gold/USD, and Stocks (IHSG).</li>
+                        <li>Optional: tweak the <strong class="text-slate-900">Mixed Portfolio</strong> sliders to combine all 3 assets by percentage.</li>
+                    </ol>
+                </div>
+                <button type="button" onclick="toggleStepNavigator(false)" aria-label="Close navigator"
+                    class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-900/60 hover:bg-slate-800 border border-slate-700 text-slate-300 hover:text-white text-[11px] font-semibold transition-colors">
+                    ✕ Close
+                </button>
+            </div>
+            <div id="nav-guide-toggle-2" class="no-print hidden flex justify-end -mb-3">
+                <button type="button" onclick="toggleStepNavigator(true)"
+                    class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-blue-50/40 hover:bg-blue-50/70 border border-blue-200 text-blue-300 text-[11px] font-semibold transition-colors">
+                    ? Show Step-by-Step Guide
+                </button>
+            </div>
+
             <!-- Carried-over Capital Banner (Editable with Live Formatting) -->
             <div class="bg-slate-900 text-white rounded-2xl p-5 sm:p-6 shadow-md">
                 <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
@@ -813,6 +1052,31 @@
         <!-- PAGE 3: 10 / 15 / 20-YEAR VERDICT & HOUSING PRICE PROJECTION          -->
         <!-- ===================================================================== -->
         <section id="page-3" class="hidden space-y-6">
+            <!-- Collapsible Step-by-Step Navigator (Step 3) -->
+            <div id="nav-guide-3" class="no-print bg-purple-50 border border-purple-200 rounded-2xl p-4 sm:p-5 flex items-start justify-between gap-4">
+                <div class="space-y-1.5">
+                    <div class="flex items-center gap-2">
+                        <span class="px-2 py-0.5 rounded-md bg-purple-500/20 text-purple-300 text-[11px] font-bold uppercase tracking-wider">Quick Navigator &bull; Step 3 of 3</span>
+                        <span class="text-xs font-bold text-slate-900">What to fill in here</span>
+                    </div>
+                    <ol class="text-xs text-slate-600 list-decimal list-inside space-y-1 leading-relaxed">
+                        <li>Choose your <strong class="text-slate-900">Evaluation Horizon</strong> (10, 15, or 20 years).</li>
+                        <li>Adjust <strong class="text-slate-900">Property Inflation (%)</strong> to estimate the future house price.</li>
+                        <li>Optional: enter <strong class="text-slate-900">Annual Rent</strong> in 5-year steps to deduct rent paid while investing, then copy your text summary.</li>
+                    </ol>
+                </div>
+                <button type="button" onclick="toggleStepNavigator(false)" aria-label="Close navigator"
+                    class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-900/60 hover:bg-slate-800 border border-slate-700 text-slate-300 hover:text-white text-[11px] font-semibold transition-colors">
+                    ✕ Close
+                </button>
+            </div>
+            <div id="nav-guide-toggle-3" class="no-print hidden flex justify-end -mb-3">
+                <button type="button" onclick="toggleStepNavigator(true)"
+                    class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-purple-50 hover:bg-purple-100 border border-purple-200 text-purple-300 text-[11px] font-semibold transition-colors">
+                    ? Show Step-by-Step Guide
+                </button>
+            </div>
+
             <!-- Controls Bar -->
             <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-5">
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-5 items-center">
@@ -1028,7 +1292,8 @@
         // 1. STATE & CONSTANTS
         // =========================================================================
         let state = {
-            currentStep: 1,
+            currentStep: 0,
+            showNavigator: true,
             displayMode: window.innerWidth < 640 ? 'short' : 'full', // Auto-shorten on mobile
             price: 1000000000,
             dpMode: 'secondary', // 'secondary' | 'developer' | 'promo' | 'custom'
@@ -1313,34 +1578,46 @@
         }
 
         // =========================================================================
-        // 6. DYNAMIC UI CONTROLS & NAVIGATION
-        // =========================================================================
-        function renderStepUpInputs() {
-            const numBlocks = Math.ceil(state.tenure / 5);
-            const container = document.getElementById('stepup-inputs-container');
-            if (!container) return;
-            let html = '';
-            for (let i = 0; i < numBlocks; i++) {
-                const startYr = i * 5 + 1;
-                const endYr = Math.min(state.tenure, (i + 1) * 5);
-                const val = state.stepUpRates[i] ?? 10.5;
-                html += `
-                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-2.5">
-                        <label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Yrs ${startYr}–${endYr}</label>
-                        <div class="relative">
-                            <input type="number" min="0" max="25" step="0.1" value="${val}"
-                                oninput="state.stepUpRates[${i}] = clampNum(this.value, 0, 25); updateAll();"
-                                class="w-full text-xs font-bold text-slate-900 bg-white border border-slate-200 rounded-lg px-2 py-1 pr-5 tabular-nums">
-                            <span class="absolute right-2 top-1/2 -translate-y-1/2 text-[10px] text-slate-400">%</span>
-                        </div>
-                    </div>
-                `;
+        function goToWelcome() {
+            state.currentStep = 0;
+            const p0 = document.getElementById('page-0');
+            if (p0) p0.classList.remove('hidden');
+            const stepper = document.getElementById('main-stepper');
+            if (stepper) stepper.classList.add('hidden');
+            [1, 2, 3].forEach(n => {
+                const page = document.getElementById(`page-${n}`);
+                if (page) page.classList.add('hidden');
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function openWelcomeSection(section) {
+            const conceptsPanel = document.getElementById('welcome-concepts-panel');
+            const howPanel = document.getElementById('welcome-how-panel');
+            if (conceptsPanel) conceptsPanel.classList.toggle('hidden', section !== 'concepts');
+            if (howPanel) howPanel.classList.toggle('hidden', section !== 'how');
+
+            const target = section === 'concepts' ? conceptsPanel : howPanel;
+            if (target) {
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
             }
-            container.innerHTML = html;
+        }
+        function toggleStepNavigator(show) {
+            state.showNavigator = show;
+            [1, 2, 3].forEach(n => {
+                const guide = document.getElementById(`nav-guide-${n}`);
+                const toggleBtn = document.getElementById(`nav-guide-toggle-${n}`);
+                if (guide) guide.classList.toggle('hidden', !show);
+                if (toggleBtn) toggleBtn.classList.toggle('hidden', show);
+            });
         }
 
         function goToStep(step) {
             state.currentStep = step;
+            const p0 = document.getElementById('page-0');
+            if (p0) p0.classList.add('hidden');
+            const stepper = document.getElementById('main-stepper');
+            if (stepper) stepper.classList.remove('hidden');
             [1, 2, 3].forEach(n => {
                 const page = document.getElementById(`page-${n}`);
                 if (page) page.classList.toggle('hidden', n !== step);
@@ -1385,6 +1662,32 @@
             state.rateMode = mode;
             if (mode === 'stepup') renderStepUpInputs();
             updateAll();
+        }
+
+        function renderStepUpInputs() {
+            const container = document.getElementById('stepup-inputs-container');
+            if (!container) return;
+            const numBlocks = Math.ceil(clampNum(state.tenure, 5, 30) / 5);
+            while (state.stepUpRates.length < numBlocks) {
+                const last = state.stepUpRates[state.stepUpRates.length - 1] ?? 10.5;
+                state.stepUpRates.push(Math.min(25, Number((last + 0.5).toFixed(1))));
+            }
+            container.innerHTML = Array.from({ length: numBlocks }, (_, i) => {
+                const startYr = i * 5 + 1;
+                const endYr = Math.min(state.tenure, (i + 1) * 5);
+                const val = state.stepUpRates[i];
+                return `
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-2.5">
+                        <label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Yrs ${startYr}–${endYr}</label>
+                        <div class="relative">
+                            <input type="number" min="0" max="25" step="0.1" value="${val}"
+                                oninput="state.stepUpRates[${i}] = clampNum(this.value, 0, 25); updateAll();"
+                                class="w-full text-xs font-bold text-slate-900 bg-white border border-slate-200 rounded-lg px-2 py-1 pr-5 tabular-nums focus:outline-none focus:ring-2 focus:ring-indigo-500/20">
+                            <span class="absolute right-2 top-1/2 -translate-y-1/2 text-[10px] text-slate-400">%</span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
         }
 
         function setVerdictHorizon(yr) {
@@ -1846,7 +2149,7 @@
         // Initial Boot
         syncDisplayToggle();
         renderStepUpInputs();
-        goToStep(1);
+        goToWelcome();
     </script>
 </body>
 </html>
