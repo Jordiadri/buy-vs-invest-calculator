@@ -220,14 +220,10 @@
         <!-- GLOBAL HEADER -->
         <header class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 pb-5 border-b border-slate-200">
             <div>
-                <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-semibold border border-indigo-100 mb-2">
-                    <span class="w-1.5 h-1.5 rounded-full bg-indigo-600"></span>
-                    Finance Tool | Buy Now vs Invest Calculator by Jordi Adrianto
-                </div>
-                <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900">
-                    Finance Tool | Buy Now vs Invest Calculator
+                <h1 id="hdr-title" class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900">
+                    Buy Now vs Invest Calculator
                 </h1>
-                <p class="text-sm text-slate-500 mt-1">
+                <p id="hdr-subtitle" class="text-sm text-slate-500 mt-1">
                     by <strong class="text-slate-700">Jordi Adrianto</strong> &mdash; Model KPR cashflow, compare 3 liquid investment classes, and export your summary report.
                 </p>
             </div>
@@ -238,8 +234,19 @@
                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
                     </svg>
-                    Guide
+                    <span id="hdr-guide-lbl">Guide</span>
                 </button>
+                <!-- EN / ID Language Toggle -->
+                <div class="inline-flex items-center p-1 bg-slate-100 border border-slate-200 rounded-xl" role="group" aria-label="Language">
+                    <button id="btn-lang-en" type="button" onclick="setLanguage('en')"
+                        class="px-2.5 py-1.5 text-xs font-bold rounded-lg transition-all">
+                        EN
+                    </button>
+                    <button id="btn-lang-id" type="button" onclick="setLanguage('id')"
+                        class="px-2.5 py-1.5 text-xs font-bold rounded-lg transition-all">
+                        ID
+                    </button>
+                </div>
                 <!-- Full vs Short (Jt/M) Number Format Toggle -->
                 <div class="inline-flex items-center p-1 bg-slate-100 border border-slate-200 rounded-xl" role="group" aria-label="Number format">
                     <button id="btn-fmt-full" type="button" onclick="setDisplayMode('full')"
@@ -257,14 +264,14 @@
                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
                     </svg>
-                    Copy Text Summary
+                    <span id="hdr-copy-lbl">Copy Text Summary</span>
                 </button>
                 <button type="button" onclick="resetAllDefaults()"
                     class="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-slate-700 bg-white border border-slate-300 rounded-xl hover:bg-slate-50 transition-colors shadow-sm">
                     <svg class="w-3.5 h-3.5 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
                     </svg>
-                    Reset
+                    <span id="hdr-reset-lbl">Reset</span>
                 </button>
             </div>
         </header>
@@ -275,24 +282,24 @@
                 class="flex items-center gap-3 px-4 py-3 rounded-xl text-left bg-slate-900 text-white shadow-sm transition-all">
                 <span id="step-badge-1" class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-extrabold shrink-0 bg-indigo-500 text-white">1</span>
                 <div>
-                    <div class="text-xs font-bold">House &amp; KPR</div>
-                    <div class="text-[11px] opacity-75">Cash &amp; cashflow needed</div>
+                    <div id="step-tab-title-1" class="text-xs font-bold">House &amp; KPR</div>
+                    <div id="step-tab-sub-1" class="text-[11px] opacity-75">Cash &amp; cashflow needed</div>
                 </div>
             </button>
             <button type="button" id="step-tab-2" onclick="goToStep(2)"
                 class="flex items-center gap-3 px-4 py-3 rounded-xl text-left text-slate-600 hover:bg-slate-100 transition-all">
                 <span id="step-badge-2" class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-extrabold shrink-0 bg-slate-200 text-slate-700">2</span>
                 <div>
-                    <div class="text-xs font-bold">Investment Comparison</div>
-                    <div class="text-[11px] opacity-75">SBN, Gold/USD, IHSG</div>
+                    <div id="step-tab-title-2" class="text-xs font-bold">Investment Comparison</div>
+                    <div id="step-tab-sub-2" class="text-[11px] opacity-75">SBN, Gold/USD, IHSG</div>
                 </div>
             </button>
             <button type="button" id="step-tab-3" onclick="goToStep(3)"
                 class="flex items-center gap-3 px-4 py-3 rounded-xl text-left text-slate-600 hover:bg-slate-100 transition-all">
                 <span id="step-badge-3" class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-extrabold shrink-0 bg-slate-200 text-slate-700">3</span>
                 <div>
-                    <div class="text-xs font-bold">10/15/20-Yr Verdict</div>
-                    <div class="text-[11px] opacity-75">Inflation &amp; recommendation</div>
+                    <div id="step-tab-title-3" class="text-xs font-bold">10/15/20-Yr Verdict</div>
+                    <div id="step-tab-sub-3" class="text-[11px] opacity-75">Inflation &amp; recommendation</div>
                 </div>
             </button>
         </nav>
@@ -1294,6 +1301,7 @@
         let state = {
             currentStep: 0,
             showNavigator: true,
+            lang: 'en', // 'en' | 'id'
             displayMode: window.innerWidth < 640 ? 'short' : 'full', // Auto-shorten on mobile
             price: 1000000000,
             dpMode: 'secondary', // 'secondary' | 'developer' | 'promo' | 'custom'
@@ -1356,6 +1364,303 @@
             state.displayMode = mode;
             syncDisplayToggle();
             updateAll();
+        }
+
+        function setLanguage(lang) {
+            state.lang = lang;
+            syncLanguageToggle();
+            applyLanguage();
+            updateAll();
+        }
+
+        function syncLanguageToggle() {
+            const btnEn = document.getElementById('btn-lang-en');
+            const btnId = document.getElementById('btn-lang-id');
+            if (btnEn) {
+                btnEn.className = state.lang === 'en'
+                    ? 'active-pill-emerald px-2.5 py-1.5 text-xs rounded-lg transition-all'
+                    : 'inactive-pill-emerald px-2.5 py-1.5 text-xs rounded-lg transition-all';
+            }
+            if (btnId) {
+                btnId.className = state.lang === 'id'
+                    ? 'active-pill-emerald px-2.5 py-1.5 text-xs rounded-lg transition-all'
+                    : 'inactive-pill-emerald px-2.5 py-1.5 text-xs rounded-lg transition-all';
+            }
+        }
+
+        function applyLanguage() {
+            const isId = state.lang === 'id';
+            const setText = (id, text) => {
+                const el = document.getElementById(id);
+                if (el) el.textContent = text;
+            };
+            const setHtml = (id, html) => {
+                const el = document.getElementById(id);
+                if (el) el.innerHTML = html;
+            };
+            const setQ = (selector, text) => {
+                const el = document.querySelector(selector);
+                if (el) el.textContent = text;
+            };
+            const setQHtml = (selector, html) => {
+                const el = document.querySelector(selector);
+                if (el) el.innerHTML = html;
+            };
+
+            // Header & Stepper
+            setText('hdr-title', isId ? 'Kalkulator Beli Rumah vs Investasi' : 'Buy Now vs Invest Calculator');
+            setHtml('hdr-subtitle', isId
+                ? 'oleh <strong class="text-slate-700">Jordi Adrianto</strong> &mdash; Hitung cicilan KPR, bandingkan 3 pilihan investasi, dan salin ringkasan.'
+                : 'by <strong class="text-slate-700">Jordi Adrianto</strong> &mdash; Model KPR cashflow, compare 3 liquid investment classes, and export your summary report.');
+            setText('hdr-guide-lbl', isId ? 'Panduan' : 'Guide');
+            setText('hdr-copy-lbl', isId ? 'Salin Ringkasan' : 'Copy Text Summary');
+            setText('hdr-reset-lbl', isId ? 'Reset' : 'Reset');
+
+            setText('step-tab-title-1', isId ? 'Rumah & KPR' : 'House & KPR');
+            setText('step-tab-sub-1', isId ? 'Dana awal & cicilan' : 'Cash & cashflow needed');
+            setText('step-tab-title-2', isId ? 'Bandingkan Investasi' : 'Investment Comparison');
+            setText('step-tab-sub-2', isId ? 'SBN, Emas/USD, IHSG' : 'SBN, Gold/USD, IHSG');
+            setText('step-tab-title-3', isId ? 'Hasil 10/15/20 Thn' : '10/15/20-Yr Verdict');
+            setText('step-tab-sub-3', isId ? 'Inflasi & saran terbaik' : 'Inflation & recommendation');
+
+            // Page 0: Welcome Hero & 3 Choice Cards
+            setQ('#page-0 .rounded-full.bg-emerald-50', isId ? 'Selamat Datang • Alat Bantu Gratis' : 'Welcome • Free Financial Planning Tool');
+            setQHtml('#page-0 h2', isId
+                ? 'Lebih baik beli rumah sekarang,<br class="hidden sm:inline"> atau investasi dulu?'
+                : 'Should you buy a house now,<br class="hidden sm:inline"> or invest the money first?');
+            setQ('#page-0 .text-center > p', isId
+                ? 'Baru kenal KPR atau investasi? Baca panduan singkat 2 menit dulu—atau langsung masuk ke kalkulator.'
+                : "New to mortgages (KPR) or investing? Start with a quick 2-minute guide—or jump straight into the calculator if you've been here before.");
+
+            const wCards = document.querySelectorAll('#page-0 .grid.md\\:grid-cols-3 > button');
+            if (wCards.length === 3) {
+                wCards[0].querySelector('h3').textContent = isId ? 'Pahami Istilah & Konsep' : 'Learn Concepts & Terms';
+                wCards[0].querySelector('p').textContent = isId
+                    ? 'Penjelasan simpel soal KPR, bunga Fixed/Floating/Step-Up, pajak, biaya admin, serta beda SBN, Emas/USD, dan Saham.'
+                    : 'Understand KPR, Fixed vs. Floating vs. Step-Up rates, Tax & Admin fees, and Bonds vs. Gold/USD vs. Stocks.';
+                wCards[0].querySelector('span.inline-flex.items-center.gap-1').textContent = isId ? 'Baca dasar-dasarnya →' : 'Read the basics →';
+
+                wCards[1].querySelector('h3').textContent = isId ? 'Cara Pakai Kalkulator' : 'How the Calculator Works';
+                wCards[1].querySelector('p').textContent = isId
+                    ? 'Panduan singkat 3 langkah: isi harga rumah, bandingkan investasi, lalu lihat hasil 10/15/20 tahun.'
+                    : 'A quick walkthrough of the 3 steps: setting your house budget, comparing investments, and reading your 10/15/20-year verdict.';
+                wCards[1].querySelector('span.inline-flex.items-center.gap-1').textContent = isId ? 'Lihat panduan →' : 'See walkthrough →';
+
+                wCards[2].querySelector('h3').textContent = isId ? 'Langsung ke Kalkulator' : 'Go Straight to Calculator';
+                wCards[2].querySelector('p').textContent = isId
+                    ? 'Sudah paham KPR dan investasi? Lewati pengantar dan langsung hitung angka Anda.'
+                    : 'Already familiar with KPR and investment terms? Skip the intro and start running your numbers right away.';
+                wCards[2].querySelector('span.inline-flex.items-center.gap-1').textContent = isId ? 'Mulai Langkah 1 →' : 'Start Step 1 →';
+            }
+
+            // Page 0: Concepts Panel (Simple Bahasa)
+            setQ('#welcome-concepts-panel > div:first-child h3', isId ? 'Dasar-Dasar KPR & Investasi' : 'Mortgage (KPR) & Investment Basics');
+            setQ('#welcome-concepts-panel > div:first-child button', isId ? 'Siap? Buka Kalkulator →' : 'Ready? Open Calculator →');
+            setQ('#welcome-how-panel > div:first-child h3', isId ? 'Cara Kerja Kalkulator Ini (3 Langkah Mudah)' : 'How This Calculator Works (3 Simple Steps)');
+            setQ('#welcome-how-panel > div:first-child button', isId ? 'Mulai Langkah 1 →' : 'Start Step 1 →');
+
+            // Detailed Concept Cards (Part A, B, C)
+            const conceptCards = document.querySelectorAll('#welcome-concepts-panel > .bg-white');
+            if (conceptCards.length >= 3) {
+                // Part A: KPR
+                setQ('#welcome-concepts-panel > .bg-white:nth-child(2) span.uppercase', isId ? 'Bagian A • Beli Rumah' : 'Part A • Buying a House');
+                setQ('#welcome-concepts-panel > .bg-white:nth-child(2) h4', isId ? 'Cara Kerja KPR (Kredit Rumah)' : 'How KPR (Mortgage) Works');
+                setQHtml('#welcome-concepts-panel > .bg-white:nth-child(2) p.leading-relaxed', isId
+                    ? 'Anda tidak perlu bayar 100% harga rumah di awal. Cukup bayar <strong class="text-slate-900">Uang Muka (DP)</strong> (biasanya 15% rumah baru, 20% rumah bekas, atau 0% promo). Sisanya dibayari bank, lalu Anda cicil <strong class="text-slate-900">pokok + bunga</strong> tiap bulan sesuai lama cicilan.'
+                    : 'Instead of paying 100% of a house price upfront, you pay a <strong class="text-slate-900">Down Payment (DP)</strong> (typically 15% for developer houses, 20% for secondary/resale houses, or 0% during developer promos). The bank lends you the rest, and you repay the <strong class="text-slate-900">principal + interest</strong> every month over your chosen tenure (e.g., 10, 15, or 20 years).');
+
+                const rateBoxes = conceptCards[0].querySelectorAll('.grid > div');
+                if (rateBoxes.length === 3) {
+                    rateBoxes[0].querySelector('div').textContent = isId ? 'Bunga Fixed (Tetap)' : 'Single Fixed Rate';
+                    rateBoxes[0].querySelector('p').innerHTML = isId
+                        ? 'Bunga <strong class="text-slate-900">selalu sama</strong> dari tahun pertama sampai lunas. Cicilan tidak berubah sehingga mudah diatur.'
+                        : 'Your interest rate stays the <strong class="text-slate-900">exact same</strong> from year 1 until the loan is paid off. Easiest to budget because your monthly payment never changes.';
+                    rateBoxes[1].querySelector('div').textContent = isId ? 'Bunga Fixed + Floating' : 'Fixed + Floating Rate';
+                    rateBoxes[1].querySelector('p').innerHTML = isId
+                        ? 'Tahun awal dapat bunga promo rendah, lalu naik mengikuti <strong class="text-slate-900">bunga pasar</strong> (biasanya ~9%–12%) sampai lunas.'
+                        : 'You get a low promo rate for the first few years (e.g., 3 years), then it switches to a <strong class="text-slate-900">floating market rate</strong> (often higher, ~9%–12%) for the rest of the tenure.';
+                    rateBoxes[2].querySelector('div').textContent = isId ? 'Step-Up Fixed 5 Tahun' : '5-Year Step-Up Fixed';
+                    rateBoxes[2].querySelector('p').innerHTML = isId
+                        ? 'Bunga dikunci per <strong class="text-slate-900">5 tahun</strong> dan naik bertahap (misal 5,5% → 7,5% → 9,5%) jadi kenaikan cicilan lebih terukur.'
+                        : 'A middle ground: your interest rate is locked in <strong class="text-slate-900">5-year blocks</strong> and steps up gradually every 5 years (e.g., 5.5% → 7.5% → 9.5%), giving predictable jumps.';
+                }
+
+                // Part B: Tax & Admin
+                setQ('#welcome-concepts-panel > .bg-white:nth-child(3) span.uppercase', isId ? 'Bagian B • Biaya Awal Tambahan' : 'Part B • Hidden Upfront Costs');
+                setQ('#welcome-concepts-panel > .bg-white:nth-child(3) h4', isId ? 'Pajak, Notaris & Biaya Admin (Cadangan 10%)' : 'Tax, Notary & Administration Fees (Common 10% Cash Spare)');
+                const feeBoxes = conceptCards[1].querySelectorAll('.grid > div');
+                if (feeBoxes.length === 2) {
+                    feeBoxes[0].innerHTML = isId
+                        ? '<div class="font-bold text-slate-900 mb-1">Pajak &amp; Notaris (~7%)</div>Untuk pajak pembeli (<strong class="text-slate-900">BPHTB</strong>), akta jual beli (<strong class="text-slate-900">AJB</strong>), notaris, dan balik nama. Dibayar di awal, tidak ditanggung bank.'
+                        : '<div class="font-bold text-slate-900 mb-1">Tax &amp; Notary (~7% default)</div>Covers buyer property tax (<strong class="text-slate-900">BPHTB</strong>), deed of sale (<strong class="text-slate-900">AJB</strong>), notary/PPAT fees, and title transfer (<strong class="text-slate-900">balik nama</strong>). Always paid upfront—not covered by the bank loan.';
+                    feeBoxes[1].innerHTML = isId
+                        ? '<div class="font-bold text-slate-900 mb-1">Admin, Asuransi &amp; Lainnya (~3%)</div>Untuk biaya <strong class="text-slate-900">provisi</strong> &amp; admin bank, cek harga rumah, serta <strong class="text-slate-900">asuransi jiwa &amp; kebakaran</strong>.'
+                        : '<div class="font-bold text-slate-900 mb-1">Admin, Insurance &amp; Others (~3% default)</div>Covers bank <strong class="text-slate-900">provisi</strong> &amp; admin fees, property appraisal, and mandatory <strong class="text-slate-900">life &amp; fire insurance</strong> required by the KPR bank.';
+                }
+
+                // Part C: Investments
+                setQ('#welcome-concepts-panel > .bg-white:nth-child(4) span.uppercase', isId ? 'Bagian C • Pilihan Investasi' : 'Part C • Investing Instead');
+                setQ('#welcome-concepts-panel > .bg-white:nth-child(4) h4', isId ? 'SBN / Deposito vs Emas / USD vs Saham' : 'Bonds / SBN vs. Gold / USD vs. Stock Exchange');
+                const invBoxes = conceptCards[2].querySelectorAll('.grid > div');
+                if (invBoxes.length === 3) {
+                    invBoxes[0].querySelector('div:nth-child(1)').textContent = isId ? 'SBN / Obligasi / Deposito' : 'Bonds / SBN / Deposit';
+                    invBoxes[0].querySelector('div:nth-child(2)').textContent = isId ? 'Aman • Risiko Paling Kecil' : 'Conservative • Lowest Risk';
+                    invBoxes[0].querySelector('p').textContent = isId
+                        ? 'Menyimpan uang di surat utang negara (SBN/ORI) atau deposito bank. Bunga stabil dan aman, tapi untungnya lebih kecil.'
+                        : 'Lending your money to the government (SBN/ORI) or a bank (Deposito) in exchange for predictable, steady interest. Lower upside, but very stable.';
+                    invBoxes[1].querySelector('div:nth-child(1)').textContent = isId ? 'Emas / USD' : 'Gold / USD';
+                    invBoxes[1].querySelector('div:nth-child(2)').textContent = isId ? 'Aset Cair • Tahan Inflasi' : 'Liquid Real Asset • Inflation Hedge';
+                    invBoxes[1].querySelector('p').textContent = isId
+                        ? 'Tidak memberi bunga bulanan, tapi menjaga nilai uang dari inflasi dan mudah dicairkan kapan saja.'
+                        : "Doesn't pay monthly interest, but helps protect your wealth from Rupiah depreciation and inflation—while remaining quick to sell when needed.";
+                    invBoxes[2].querySelector('div:nth-child(1)').textContent = isId ? 'Saham (IHSG)' : 'Stock Exchange (IHSG)';
+                    invBoxes[2].querySelector('div:nth-child(2)').textContent = isId ? 'Kelola Sendiri • Risiko & Untung Tinggi' : 'Self-Directed • Higher Risk & Return';
+                    invBoxes[2].querySelector('p').textContent = isId
+                        ? 'Membeli saham perusahaan sendiri. Potensi untung jangka panjang paling besar, tapi harganya bisa naik-turun tajam.'
+                        : 'Buying shares of public companies yourself (or an index fund). Offers the highest long-term growth potential, but prices can swing sharply up and down in the short term.';
+                }
+            }
+
+            // How It Works 3 Cards
+            const howCards = document.querySelectorAll('#welcome-how-panel .grid > div');
+            if (howCards.length === 3) {
+                howCards[0].querySelector('span').textContent = isId ? 'Langkah 1' : 'Step 1';
+                howCards[0].querySelector('h4').textContent = isId ? 'Rumah & KPR' : 'House & KPR';
+                howCards[0].querySelector('p').textContent = isId
+                    ? 'Isi harga rumah, pilih DP (20% / 15% / 0% / Bebas), lama cicilan, dan jenis bunga. Anda langsung tahu uang awal & cicilan per bulan.'
+                    : "Enter the property price, choose your DP preset (20% / 15% / 0% / Custom), loan tenure, and interest structure. You'll see the exact upfront cash and monthly KPR needed.";
+                howCards[1].querySelector('span').textContent = isId ? 'Langkah 2' : 'Step 2';
+                howCards[1].querySelector('h4').textContent = isId ? 'Bandingkan Investasi' : 'Investment Comparison';
+                howCards[1].querySelector('p').textContent = isId
+                    ? 'Uang awal & cicilan otomatis disalin. Bandingkan jika ditaruh di SBN, Emas/USD, Saham, atau campuran.'
+                    : 'The upfront cash and monthly KPR are auto-carried over. Compare investing them into Bonds/SBN, Gold/USD, Stocks, or a custom Mixed Portfolio.';
+                howCards[2].querySelector('span').textContent = isId ? 'Langkah 3' : 'Step 3';
+                howCards[2].querySelector('h4').textContent = isId ? 'Hasil 10 / 15 / 20 Thn' : '10 / 15 / 20-Yr Verdict';
+                howCards[2].querySelector('p').textContent = isId
+                    ? 'Hitung kenaikan harga rumah dan biaya sewa (per 5 tahun). Lihat pilihan mana yang paling menguntungkan.'
+                    : 'Factor in property inflation and annual rent (in 5-year steps). See which option leaves you with the highest net wealth—and copy the text summary anytime.';
+            }
+
+            // Step 1: Quick Navigator & Main Headings
+            setQ('#nav-guide-1 .uppercase', isId ? 'Panduan Cepat • Langkah 1 dari 3' : 'Quick Navigator • Step 1 of 3');
+            setQ('#nav-guide-1 .text-slate-900', isId ? 'Yang perlu diisi di sini' : 'What to fill in here');
+            setQHtml('#nav-guide-1 ol', isId
+                ? `<li>Isi <strong class="text-slate-900">Harga Rumah</strong> (titik pemisah angka otomatis muncul).</li>
+                   <li>Pilih <strong class="text-slate-900">Uang Muka (DP)</strong> (20% bekas, 15% baru, 0% promo, atau Custom).</li>
+                   <li>Biarkan <strong class="text-slate-900">Pajak/Notaris (7%)</strong> &amp; <strong class="text-slate-900">Admin/Asuransi (3%)</strong> atau ubah sesuai info bank.</li>
+                   <li>Pilih <strong class="text-slate-900">Lama Cicilan</strong> dan <strong class="text-slate-900">Jenis Bunga</strong> (Fixed, Floating, atau Step-Up).</li>`
+                : `<li>Enter your target <strong class="text-slate-900">Property Price</strong> (commas/dots are added automatically).</li>
+                   <li>Pick a <strong class="text-slate-900">Down Payment (DP)</strong> preset (20% secondary, 15% developer, 0% promo, or Custom).</li>
+                   <li>Leave <strong class="text-slate-900">Tax/Notary (7%)</strong> &amp; <strong class="text-slate-900">Admin/Insurance (3%)</strong> as default—or edit them to match your quote.</li>
+                   <li>Set your <strong class="text-slate-900">Loan Tenure</strong> and <strong class="text-slate-900">Interest Rate Mode</strong> (Single Fixed, Fixed + Floating, or 5-Yr Step-Up).</li>`);
+
+            document.querySelectorAll('[id^="nav-guide-toggle-"] button').forEach(btn => {
+                btn.textContent = isId ? '? Tampilkan Panduan' : '? Show Step-by-Step Guide';
+            });
+            document.querySelectorAll('[id^="nav-guide-"] button[aria-label="Close navigator"]').forEach(btn => {
+                btn.textContent = isId ? '✕ Tutup' : '✕ Close';
+            });
+
+            // Page 1 Inputs & Labels
+            setQ('#page-1 h2:first-of-type', isId ? 'Rumah & Uang Muka (DP)' : 'Property & Deposit');
+            setQ('label[for="price-text-input"]', isId ? 'Harga Rumah' : 'Property Price');
+            setQ('#page-1 .border-t.border-slate-100 span.uppercase', isId ? 'Biaya Awal & Administrasi' : 'Closing Costs & Fees');
+            setQ('#page-1 .bg-amber-50.border-amber-200', isId ? 'Standar cadangan uang awal' : 'Common rate for cash spare');
+            setQ('#page-1 .lg\\:col-span-5 > div:nth-child(2) h2', isId ? 'Lama Cicilan & Jenis Bunga' : 'Loan Tenure & Interest Mode');
+            setQ('#panel-rate-single p', isId ? 'Satu bunga tetap dipakai dari awal sampai cicilan lunas.' : 'One fixed annual interest rate applied across the entire loan tenure.');
+            setQ('#panel-rate-floating p', isId ? 'Sisa pinjaman dihitung ulang saat masa bunga tetap selesai.' : 'Re-amortizes remaining principal once the fixed period ends.');
+            setQ('#page-1 .md\\:col-span-2 h3', isId ? 'Rincian Uang Awal' : 'Upfront Cash Breakdown');
+            setQ('#page-1 .md\\:col-span-2 p', isId ? 'Uang tunai saat akad' : 'Cash needed at signing');
+            setQ('#page-1 .md\\:col-span-3 h3', isId ? 'Pokok vs Bunga per Tahun' : 'Principal vs. Interest per Year');
+            setQ('#page-1 .md\\:col-span-3 p', isId ? 'Perbandingan cicilan tahunan' : 'Annual amortization breakdown');
+            setQ('#page-1 .flex.justify-end button', isId ? 'Lanjut: Bandingkan Investasi →' : 'Next: Compare vs. Investing');
+
+            setQ('#dp-btn-20 .font-bold', isId ? 'Rumah Bekas (20%)' : 'Secondary (20%)');
+            setQ('#dp-btn-20 .opacity-75', isId ? 'Rumah seken' : 'Resale house');
+            setQ('#dp-btn-15 .font-bold', isId ? 'Rumah Baru (15%)' : 'Developer (15%)');
+            setQ('#dp-btn-15 .opacity-75', isId ? 'Dari developer' : 'Primary house');
+            setQ('#dp-btn-0 .font-bold', isId ? 'Promo (0%)' : 'Promo (0%)');
+            setQ('#dp-btn-0 .opacity-75', isId ? 'Tanpa DP' : '0% DP scheme');
+            setQ('#dp-btn-custom .font-bold', isId ? 'Atur Sendiri (%)' : 'Custom (%)');
+            setQ('#dp-btn-custom .opacity-75', isId ? 'Isi bebas' : 'Set your own');
+            setQ('label[for="tax-input"]', isId ? 'Pajak & Notaris (%)' : 'Tax & Notary (%)');
+            setQ('label[for="admin-input"]', isId ? 'Admin, Asuransi, dll (%)' : 'Admin, Ins. & Others (%)');
+            setQ('label[for="tenure-input"]', isId ? 'Lama Cicilan (Tahun)' : 'Loan Tenure (Years)');
+            setQ('#rate-mode-single', isId ? 'Fixed<br>Tetap' : 'Single<br>Fixed');
+            setQ('#rate-mode-floating', isId ? 'Fixed +<br>Floating' : 'Fixed +<br>Floating');
+            setQ('#rate-mode-stepup', isId ? 'Step-Up<br>5 Tahun' : '5-Yr Step-Up<br>Fixed');
+            setQ('label[for="single-rate-input"]', isId ? 'Bunga Tetap (% / thn)' : 'Fixed Interest Rate (% p.a.)');
+
+            // Page 1 KPI Cards
+            setQ('#kpi-p1-upfront', document.getElementById('kpi-p1-upfront')?.textContent || '');
+            const p1KpiTitles = document.querySelectorAll('#page-1 .lg\\:col-span-7 .text-xs.font-semibold.uppercase');
+            if (p1KpiTitles.length >= 4) {
+                p1KpiTitles[0].textContent = isId ? 'Total Uang Awal yang Disiapkan' : 'Total Upfront Cash Needed';
+                p1KpiTitles[1].textContent = isId ? 'Jumlah Pinjaman (KPR)' : 'Loan Principal (KPR)';
+                p1KpiTitles[2].textContent = isId ? 'Total Dibayar ke Bank' : 'Total Paid to Bank';
+                p1KpiTitles[3].textContent = isId ? 'Cicilan per Bulan' : 'Monthly Installment';
+            }
+
+            // Page 2: Quick Navigator & Main Headings
+            setQ('#nav-guide-2 .uppercase', isId ? 'Panduan Cepat • Langkah 2 dari 3' : 'Quick Navigator • Step 2 of 3');
+            setQ('#nav-guide-2 .text-slate-900', isId ? 'Yang perlu diisi di sini' : 'What to fill in here');
+            setQHtml('#nav-guide-2 ol', isId
+                ? `<li><strong class="text-slate-900">Modal Awal</strong> &amp; <strong class="text-slate-900">Tabungan Bulanan</strong> otomatis diambil dari Langkah 1 (bisa diubah).</li>
+                   <li>Atur perkiraan <strong class="text-slate-900">Untung per Tahun (%)</strong> untuk SBN, Emas/USD, dan Saham (IHSG).</li>
+                   <li>Opsional: geser <strong class="text-slate-900">Portofolio Campuran</strong> untuk gabungkan 3 investasi sesuai persen.</li>`
+                : `<li>Your <strong class="text-slate-900">Initial Lump Sum</strong> &amp; <strong class="text-slate-900">Monthly Contribution</strong> are auto-copied from Step 1 (override them if needed).</li>
+                   <li>Adjust the <strong class="text-slate-900">Expected Annual Return (%)</strong> for Bonds/SBN, Gold/USD, and Stocks (IHSG).</li>
+                   <li>Optional: tweak the <strong class="text-slate-900">Mixed Portfolio</strong> sliders to combine all 3 assets by percentage.</li>`);
+
+            setQ('#page-2 h2', isId ? 'Kalau uang rumah diinvestasikan:' : 'If you invest the house money instead:');
+            setQ('#page-2 .bg-slate-900 .text-emerald-400', isId ? 'Modal dari Langkah 1' : 'Capital Carried Over From Page 1');
+            setQ('#page-2 .bg-slate-900 p', isId ? 'Otomatis diisi dari rencana KPR Anda. Angka tetap bisa diubah di bawah.' : 'Auto-synced from your KPR plan. You can override either value below with live thousand-separator formatting.');
+            setQ('#page-2 .bg-slate-900 button', isId ? 'Ambil Ulang dari Langkah 1' : 'Re-sync from Page 1');
+            setQ('label[for="inv-lump-input"]', isId ? 'Modal Awal (Uang Muka + Biaya)' : 'Initial Lump Sum (Upfront Cash)');
+            setQ('label[for="inv-monthly-input"]', isId ? 'Investasi Bulanan (Setara Cicilan)' : 'Monthly Contribution (Monthly KPR)');
+
+            // Page 2 Asset Cards & Mixed Portfolio
+            setQ('#page-2 .bg-white.border-slate-200.rounded-2xl.overflow-hidden h3', isId ? 'SBN / Obligasi / Deposito' : 'Bonds / SBN / Deposit');
+            setQ('#page-2 .grid.lg\\:grid-cols-3 > div:nth-child(2) h3', isId ? 'Emas / USD' : 'Gold / USD');
+            setQ('#page-2 .grid.lg\\:grid-cols-3 > div:nth-child(3) h3', isId ? 'Saham / IHSG' : 'IHSG / IDX Composite');
+            setQ('#page-2 .bg-purple-600 + div h3', isId ? 'Gabungkan 3 Investasi (%)' : 'Combine All 3 Investments (Custom %)');
+            setQ('#page-2 .bg-purple-600 + div p', isId ? 'Bagi modal awal dan tabungan bulanan ke SBN, Emas/USD, dan Saham.' : 'Split your lump sum and monthly contribution across Bonds/SBN, Gold/USD, and Stocks.');
+            setQ('#page-2 .bg-white.p-5.shadow-sm h3', isId ? 'Perbandingan Pertumbuhan 20 Tahun' : '20-Year Portfolio Growth Comparison');
+            setQ('#page-2 .overflow-hidden > .px-5.py-4 h3', isId ? 'Perkiraan Nilai Portofolio' : 'Projected Portfolio Milestones');
+            const p2NavBtns = document.querySelectorAll('#page-2 .flex.justify-between button');
+            if (p2NavBtns.length >= 2) {
+                p2NavBtns[0].textContent = isId ? '← Kembali ke Rumah & KPR' : '← Back to House & KPR';
+                p2NavBtns[1].textContent = isId ? 'Lanjut: Lihat Hasil 10/15/20 Thn →' : 'Next: See 10/15/20-Year Verdict';
+            }
+
+            // Page 3: Quick Navigator & Main Headings
+            setQ('#nav-guide-3 .uppercase', isId ? 'Panduan Cepat • Langkah 3 dari 3' : 'Quick Navigator • Step 3 of 3');
+            setQ('#nav-guide-3 .text-slate-900', isId ? 'Yang perlu diisi di sini' : 'What to fill in here');
+            setQHtml('#nav-guide-3 ol', isId
+                ? `<li>Pilih <strong class="text-slate-900">Jangka Waktu</strong> (10, 15, atau 20 tahun).</li>
+                   <li>Atur <strong class="text-slate-900">Kenaikan Harga Rumah (%)</strong> per tahun.</li>
+                   <li>Opsional: isi <strong class="text-slate-900">Biaya Sewa / Kontrak</strong> per tahun (naik tiap 5 tahun), lalu salin ringkasan.</li>`
+                : `<li>Choose your <strong class="text-slate-900">Evaluation Horizon</strong> (10, 15, or 20 years).</li>
+                   <li>Adjust <strong class="text-slate-900">Property Inflation (%)</strong> to estimate the future house price.</li>
+                   <li>Optional: enter <strong class="text-slate-900">Annual Rent</strong> in 5-year steps to deduct rent paid while investing, then copy your text summary.</li>`);
+
+            setText('verdict-yr-10', isId ? '10 Tahun' : '10 Years');
+            setText('verdict-yr-15', isId ? '15 Tahun' : '15 Years');
+            setText('verdict-yr-20', isId ? '20 Tahun' : '20 Years');
+            setQ('label[for="prop-inf-input"]', isId ? 'Kenaikan Harga Rumah per Tahun (%)' : 'Property Inflation / Appreciation (%)');
+            setQ('#page-3 .border-t.border-slate-100 label.uppercase', isId ? 'Biaya Sewa / Kontrak per Tahun (Tiap 5 Tahun)' : 'Annual Rent While Investing (5-Year Steps)');
+            setQ('#page-3 .border-t.border-slate-100 > p', isId ? 'Dikurangi dari hasil investasi untuk hitung biaya kontrak atau pindah rumah tiap 5 tahun.' : 'Deducted from investing net wealth to reflect moving to a bigger house or periodic rent increases every 5 years.');
+            setQ('#page-3 .lg\\:col-span-3 .text-xs.font-semibold.uppercase', isId ? 'Perkiraan Harga Rumah Nanti' : 'Projected House Price');
+            setQ('#page-3 .overflow-hidden > .px-5.py-4 h3', isId ? 'Tabel Perbandingan Lengkap 10 / 15 / 20 Tahun' : '10 / 15 / 20-Year Complete Verdict Table');
+            const p3BackBtn = document.querySelector('#page-3 .no-print.flex.justify-between > button');
+            if (p3BackBtn) p3BackBtn.textContent = isId ? '← Kembali ke Bandingkan Investasi' : '← Back to Investment Comparison';
+            const p3CopyBtn = document.querySelector('#page-3 .no-print.flex.justify-between button.bg-emerald-600');
+            if (p3CopyBtn) p3CopyBtn.innerHTML = `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg> ${isId ? 'Salin Ringkasan Teks' : 'Copy Text Summary'}`;
+
+            // Footer
+            setQ('footer div:last-child', isId
+                ? 'Simulasi keuangan untuk belajar & perencanaan — bukan saran keuangan resmi.'
+                : 'Illustrative financial simulation for educational planning — not licensed financial advice.');
         }
 
         function syncDisplayToggle() {
@@ -1924,48 +2229,54 @@
             document.getElementById('proj-net-equity').textContent = formatMoney(buyNowEquity);
 
             document.getElementById('verdict-title').textContent = best.label;
-            const rentNote = cumRent > 0 ? ` after deducting ${formatMoney(cumRent)} in cumulative rent` : '';
-            document.getElementById('verdict-diff-text').textContent =
-                `At Year ${yr}, ${best.label} reaches ${formatMoney(best.val)}${rentNote} — beating ${runnerUp.label} by ${formatMoney(diff)} and compared against a projected house price of ${formatMoney(futureHouse)}.`;
+            const isId = state.lang === 'id';
+            const rentNote = cumRent > 0
+                ? (isId ? ` setelah dikurangi biaya sewa ${formatMoney(cumRent)}` : ` after deducting ${formatMoney(cumRent)} in cumulative rent`)
+                : '';
+            document.getElementById('verdict-diff-text').textContent = isId
+                ? `Di Tahun ke-${yr}, ${best.label} mencapai ${formatMoney(best.val)}${rentNote} — unggul ${formatMoney(diff)} dari ${runnerUp.label} dibanding perkiraan harga rumah ${formatMoney(futureHouse)}.`
+                : `At Year ${yr}, ${best.label} reaches ${formatMoney(best.val)}${rentNote} — beating ${runnerUp.label} by ${formatMoney(diff)} and compared against a projected house price of ${formatMoney(futureHouse)}.`;
 
             // Page 3 Complete 10/15/20 Table
-            document.getElementById('verdict-summary-tbody').innerHTML = [10, 15, 20].map(h => {
-                const fh = mort.price * Math.pow(1 + state.propertyInflation / 100, h);
-                const rl = getRemainingLoanAtYear(mort, h);
-                const eq = fh - rl;
-                const cr = getCumulativeRentAtYear(h);
-                const b = simBonds.balances[h] - cr;
-                const g = simGold.balances[h] - cr;
-                const s = simStocks.balances[h] - cr;
-                const mx = simMixed.balances[h] - cr;
-                const w = [
-                    { n: 'Buy Now (House)', v: eq, c: 'bg-indigo-100 text-indigo-800' },
-                    { n: 'Bonds / SBN', v: b, c: 'bg-blue-100 text-blue-800' },
-                    { n: 'Gold / USD', v: g, c: 'bg-amber-100 text-amber-800' },
-                    { n: 'Stocks (IHSG)', v: s, c: 'bg-emerald-100 text-emerald-800' },
-                    { n: 'Mixed Portfolio', v: mx, c: 'bg-purple-100 text-purple-800' }
-                ].sort((x, y) => y.v - x.v)[0];
+            const horizons = [10, 15, 20];
+            document.getElementById('verdict-summary-tbody').innerHTML = horizons.map(h => {
+                const hHouse = mort.price * Math.pow(1 + state.propertyInflation / 100, h);
+                const hRem = getRemainingLoanAtYear(mort, h);
+                const hEquity = hHouse - hRem;
+                const hRent = getCumulativeRentAtYear(h);
+                const hBonds = simBonds.balances[h] - hRent;
+                const hGold = simGold.balances[h] - hRent;
+                const hStocks = simStocks.balances[h] - hRent;
+                const hMixed = simMixed.balances[h] - hRent;
+                const hWinner = [
+                    { name: isId ? 'Beli Sekarang' : 'Buy Now (House)', val: hEquity, badge: 'bg-indigo-100 text-indigo-700' },
+                    { name: isId ? 'SBN / Obligasi' : 'Bonds / SBN', val: hBonds, badge: 'bg-blue-100 text-blue-700' },
+                    { name: isId ? 'Emas / USD' : 'Gold / USD', val: hGold, badge: 'bg-amber-100 text-amber-700' },
+                    { name: isId ? 'Saham (IHSG)' : 'Stocks (IHSG)', val: hStocks, badge: 'bg-emerald-100 text-emerald-700' },
+                    { name: isId ? 'Campuran' : 'Mixed Portfolio', val: hMixed, badge: 'bg-purple-100 text-purple-700' }
+                ].sort((a, b) => b.val - a.val)[0];
 
+                const isSelected = h === yr;
                 return `
-                    <tr class="${h === yr ? 'bg-indigo-50/40' : 'hover:bg-slate-50'}">
-                        <td class="py-3.5 px-4 font-bold text-slate-900">${h} Years</td>
-                        <td class="py-3.5 px-3 text-right text-slate-600">${formatMoney(fh)}</td>
-                        <td class="py-3.5 px-3 text-right font-bold text-indigo-700">${formatMoney(eq)}</td>
-                        <td class="py-3.5 px-3 text-right text-slate-700">${formatMoney(b)}</td>
-                        <td class="py-3.5 px-3 text-right text-slate-700">${formatMoney(g)}</td>
-                        <td class="py-3.5 px-3 text-right text-slate-700">${formatMoney(s)}</td>
-                        <td class="py-3.5 px-3 text-right font-semibold text-purple-700">${formatMoney(mx)}</td>
+                    <tr class="${isSelected ? 'bg-indigo-50/40 font-semibold' : 'hover:bg-slate-50'}">
+                        <td class="py-3.5 px-4 font-bold text-slate-900">${h} ${isId ? 'Tahun' : 'Years'}</td>
+                        <td class="py-3.5 px-3 text-right text-slate-600">${formatMoney(hHouse)}</td>
+                        <td class="py-3.5 px-3 text-right font-bold text-indigo-700">${formatMoney(hEquity)}</td>
+                        <td class="py-3.5 px-3 text-right text-slate-700">${formatMoney(hBonds)}</td>
+                        <td class="py-3.5 px-3 text-right text-slate-700">${formatMoney(hGold)}</td>
+                        <td class="py-3.5 px-3 text-right text-slate-700">${formatMoney(hStocks)}</td>
+                        <td class="py-3.5 px-3 text-right font-semibold text-purple-700">${formatMoney(hMixed)}</td>
                         <td class="py-3.5 px-4 text-right">
-                            <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold ${w.c}">${w.n}</span>
+                            <span class="inline-flex px-2.5 py-0.5 rounded-full text-[11px] font-bold ${hWinner.badge}">${hWinner.name}</span>
                         </td>
                     </tr>
                 `;
             }).join('');
 
-            // Render / Update Charts based on visible step
-            if (state.currentStep === 1) renderPage1Charts(mort);
-            if (state.currentStep === 2) renderPage2Chart(simBonds, simGold, simStocks, simMixed);
-            if (state.currentStep === 3) renderPage3Chart(yr, buyNowEquity, bondsNet, goldNet, stocksNet, mixedNet);
+            // Render All Charts
+            renderPage1Charts(mort);
+            renderPage2Chart(simBonds, simGold, simStocks, simMixed);
+            renderPage3Chart(yr, buyNowEquity, bondsNet, goldNet, stocksNet, mixedNet);
         }
 
         function renderPage1Charts(mort) {
@@ -2147,6 +2458,8 @@
         }
 
         // Initial Boot
+        syncLanguageToggle();
+        applyLanguage();
         syncDisplayToggle();
         renderStepUpInputs();
         goToWelcome();
