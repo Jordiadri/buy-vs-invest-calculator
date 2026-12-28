@@ -1586,9 +1586,9 @@
             setQ('label[for="tax-input"]', isId ? 'Pajak & Notaris (%)' : 'Tax & Notary (%)');
             setQ('label[for="admin-input"]', isId ? 'Admin, Asuransi, dll (%)' : 'Admin, Ins. & Others (%)');
             setQ('label[for="tenure-input"]', isId ? 'Lama Cicilan (Tahun)' : 'Loan Tenure (Years)');
-            setQ('#rate-mode-single', isId ? 'Fixed<br>Tetap' : 'Single<br>Fixed');
-            setQ('#rate-mode-floating', isId ? 'Fixed +<br>Floating' : 'Fixed +<br>Floating');
-            setQ('#rate-mode-stepup', isId ? 'Step-Up<br>5 Tahun' : '5-Yr Step-Up<br>Fixed');
+            setQHtml('#rate-mode-single', isId ? 'Fixed<br>Tetap' : 'Single<br>Fixed');
+            setQHtml('#rate-mode-floating', isId ? 'Fixed +<br>Floating' : 'Fixed +<br>Floating');
+            setQHtml('#rate-mode-stepup', isId ? 'Step-Up<br>5 Tahun' : '5-Yr Step-Up<br>Fixed');
             setQ('label[for="single-rate-input"]', isId ? 'Bunga Tetap (% / thn)' : 'Fixed Interest Rate (% p.a.)');
 
             // Page 1 KPI Cards
