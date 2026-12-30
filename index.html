@@ -1842,6 +1842,11 @@
             const contributions = [initial];
 
             for (let y = 1; y <= maxYears; y++) {
+                // Deduct annual rent upfront at the start of each year so it stops compounding
+                const blockIdx = Math.min(3, Math.floor((y - 1) / 5));
+                const annualRent = state.rentSteps[blockIdx] || 0;
+                bal -= annualRent;
+
                 for (let m = 1; m <= 12; m++) {
                     bal = bal * (1 + rMonth) + monthly;
                     contributed += monthly;
@@ -2201,10 +2206,11 @@
                 rentBadge.textContent = `Cumulative Rent (${yr} yrs): ${formatMoney(cumRent)}`;
             }
 
-            const bondsNet = simBonds.balances[yr] - cumRent;
-            const goldNet = simGold.balances[yr] - cumRent;
-            const stocksNet = simStocks.balances[yr] - cumRent;
-            const mixedNet = simMixed.balances[yr] - cumRent;
+            // Rent is already deducted upfront at the start of each year in simulateInvestment()
+            const bondsNet = simBonds.balances[yr];
+            const goldNet = simGold.balances[yr];
+            const stocksNet = simStocks.balances[yr];
+            const mixedNet = simMixed.balances[yr];
 
             const options = [
                 { key: 'buy', label: 'Buy Now (House Equity)', val: buyNowEquity },
@@ -2243,11 +2249,11 @@
                 const hHouse = mort.price * Math.pow(1 + state.propertyInflation / 100, h);
                 const hRem = getRemainingLoanAtYear(mort, h);
                 const hEquity = hHouse - hRem;
-                const hRent = getCumulativeRentAtYear(h);
-                const hBonds = simBonds.balances[h] - hRent;
-                const hGold = simGold.balances[h] - hRent;
-                const hStocks = simStocks.balances[h] - hRent;
-                const hMixed = simMixed.balances[h] - hRent;
+                // Rent is already deducted upfront at the start of each year in simulateInvestment()
+                const hBonds = simBonds.balances[h];
+                const hGold = simGold.balances[h];
+                const hStocks = simStocks.balances[h];
+                const hMixed = simMixed.balances[h];
                 const hWinner = [
                     { name: isId ? 'Beli Sekarang' : 'Buy Now (House)', val: hEquity, badge: 'bg-indigo-100 text-indigo-700' },
                     { name: isId ? 'SBN / Obligasi' : 'Bonds / SBN', val: hBonds, badge: 'bg-blue-100 text-blue-700' },
@@ -2415,11 +2421,11 @@
             const futureHouse = mort.price * Math.pow(1 + state.propertyInflation / 100, yr);
             const remLoan = getRemainingLoanAtYear(mort, yr);
             const buyNowEquity = futureHouse - remLoan;
-            const cumRent = getCumulativeRentAtYear(yr);
-            const bondsNet = simBonds.balances[yr] - cumRent;
-            const goldNet = simGold.balances[yr] - cumRent;
-            const stocksNet = simStocks.balances[yr] - cumRent;
-            const mixedNet = simMixed.balances[yr] - cumRent;
+            // Rent is already deducted upfront at the start of each year in simulateInvestment()
+            const bondsNet = simBonds.balances[yr];
+            const goldNet = simGold.balances[yr];
+            const stocksNet = simStocks.balances[yr];
+            const mixedNet = simMixed.balances[yr];
 
             const winner = [
                 { name: 'Buy Now (House Equity)', val: buyNowEquity },
