@@ -315,7 +315,7 @@
                 <!-- 3 Choice Cards -->
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-4 text-left">
                     <button type="button" onclick="openWelcomeSection('concepts')"
-                        class="group bg-slate-50 border border-slate-200 hover:border-emerald-400 rounded-2xl p-5 transition-all flex flex-col justify-between space-y-3">
+                        class="group bg-slate-50 border border-slate-200 hover:border-emerald-400 rounded-2xl p-5 transition-all flex flex-col justify-between space-y-3 text-left">
                         <div class="space-y-2">
                             <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 font-bold text-sm">1</span>
                             <h3 class="text-base font-bold text-slate-900 group-hover:text-emerald-300 transition-colors">Learn Concepts &amp; Terms</h3>
@@ -327,7 +327,7 @@
                     </button>
 
                     <button type="button" onclick="openWelcomeSection('how')"
-                        class="group bg-slate-50 border border-slate-200 hover:border-emerald-400 rounded-2xl p-5 transition-all flex flex-col justify-between space-y-3">
+                        class="group bg-slate-50 border border-slate-200 hover:border-emerald-400 rounded-2xl p-5 transition-all flex flex-col justify-between space-y-3 text-left">
                         <div class="space-y-2">
                             <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-blue-500/15 text-blue-300 border border-blue-500/30 font-bold text-sm">2</span>
                             <h3 class="text-base font-bold text-slate-900 group-hover:text-blue-300 transition-colors">How the Calculator Works</h3>
@@ -732,7 +732,7 @@
                     <!-- Step-Up Schedule Breakdown Pill Box (visible only in Step-Up mode) -->
                     <div id="stepup-schedule-card" class="hidden bg-indigo-50/70 border border-indigo-200 rounded-2xl p-4">
                         <div class="text-xs font-bold uppercase tracking-wider text-indigo-800 mb-2.5">Monthly Installment per 5-Year Block</div>
-                        <div id="stepup-schedule-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-xs tabular-nums">
+                        <div id="stepup-schedule-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs tabular-nums">
                             <!-- Populated by JS -->
                         </div>
                     </div>
@@ -2161,9 +2161,9 @@
             if (state.rateMode === 'stepup' && mort.stepUpBlocks.length > 0) {
                 stepCard.classList.remove('hidden');
                 document.getElementById('stepup-schedule-grid').innerHTML = mort.stepUpBlocks.map(b => `
-                    <div class="bg-white border border-indigo-100 rounded-xl p-2.5">
+                    <div class="bg-white border border-indigo-100 rounded-xl p-3 flex flex-col justify-between h-full">
                         <div class="text-[11px] font-bold text-indigo-700">${b.label} (${b.rate.toFixed(1)}%)</div>
-                        <div class="text-sm font-extrabold text-slate-900 mt-0.5">${formatMoney(b.monthly)}<span class="text-[10px] font-normal text-slate-400">/mo</span></div>
+                        <div class="text-sm font-extrabold text-slate-900 mt-1">${formatMoney(b.monthly)}<span class="text-[10px] font-normal text-slate-400">/mo</span></div>
                     </div>
                 `).join('');
             } else {
@@ -2263,6 +2263,14 @@
             if (rentBadge) {
                 rentBadge.textContent = `Cumulative Rent (${yr} yrs): ${formatMoney(cumRent)}`;
             }
+            // Keep individual 5-year rent helper labels in sync with user input
+            [0, 1, 2, 3].forEach(i => {
+                const helperEl = document.getElementById(`rent-helper-${i}`);
+                if (helperEl) {
+                    const unitLbl = state.lang === 'id' ? 'thn' : 'yr';
+                    helperEl.textContent = `${formatMoney(state.rentSteps[i] || 0)} / ${unitLbl}`;
+                }
+            });
 
             // Rent is already deducted upfront at the start of each year in simulateInvestment()
             const bondsNet = simBonds.balances[yr];
